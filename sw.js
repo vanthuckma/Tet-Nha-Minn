@@ -53,6 +53,12 @@ self.addEventListener('fetch',event=>{
         event.respondWith(caches.open(CACHE).then(c=>c.match(INDEX)).then(c=>c||fetch(req)));
         return;
     }
+    // Danh sách thư mục videos: lấy mạng trước, khi offline dùng bản đã lưu.
+    if(url.pathname===new URL('./videos/videos.json',SCOPE).pathname){
+        event.respondWith(fetch(req).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(url.origin+url.pathname,copy))}return res})
+            .catch(()=>caches.open(CACHE).then(c=>c.match(url.origin+url.pathname)).then(c=>c||Response.error())));
+        return;
+    }
     url.search='';url.hash='';
     if(!ASSET_URLS.has(url.href))return;
     event.respondWith(caches.open(CACHE).then(c=>c.match(url.href)).then(c=>c||fetch(req)));

@@ -1,0 +1,20 @@
+THƯ MỤC VIDEO CỦA NHÀ MINN
+==========================
+
+Bỏ video (hoặc nhạc) vào thư mục này, rồi chạy update.bat ở thư mục gốc của app.
+Tệp sẽ hiện trong app ở mục "Nhạc & video xuân" → "Video của nhà Minn".
+
+Định dạng: .mp4 (khuyên dùng, H.264 + AAC), .m4v, .mov, .webm, .mp3, .m4a, .aac, .wav, .ogg, .flac
+Tên tệp sẽ thành tên hiển thị, dấu - và _ đổi thành khoảng trắng.
+  Ví dụ: Tet-2026_ca-nha-goi-banh.mp4  →  "Tet 2026 ca nha goi banh"
+  Có thể đặt tên tiếng Việt có dấu: "Cả nhà gói bánh chưng 2026.mp4"
+
+Giới hạn:
+  - Mỗi tệp tối đa 100 MB (GitHub không nhận tệp lớn hơn). Nên dưới 50 MB để điện thoại tải nhanh.
+  - Tổng cả thư mục nên dưới 900 MB.
+  - Video dài: nén lại 720p bằng HandBrake (miễn phí) trước khi bỏ vào.
+
+Lưu ý: app trên GitHub Pages là công khai, ai có link đều xem được video.
+Chỉ để video của gia đình mình hoặc video được phép chia sẻ; không để nhạc/phim có bản quyền.
+
+Không cần sửa tệp videos.json: update.bat tự tạo lại.

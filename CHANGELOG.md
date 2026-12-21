@@ -1,4 +1,8 @@
 # Nhật ký phiên bản
+## 2.1.0 — Video của nhà Minn & update.bat
+- Thư mục **videos/**: bỏ MP4 (hoặc nhạc) vào, chạy update.bat là video hiện ở Nhạc & video xuân → “Video của nhà Minn”. Xem trực tuyến, hoặc “Lưu máy” để xem offline; danh sách được nhớ khi offline.
+- **update.bat**: quét thư mục videos (chặn tệp > 100 MB), tăng phiên bản, chạy kiểm thử (lỗi thì hoàn tác), ghi CHANGELOG, commit và đẩy lên GitHub; báo “đã là bản mới nhất” khi không có thay đổi. Tùy chọn minor/major/check.
+- Test mới: videos.json khớp thư mục, chặn tên tệp nguy hiểm.
 ## 2.0.0 — Tết Nhà Minn · Xuân Sum Vầy
 - Đổi tên app thành **Tết Nhà Minn · Xuân Sum Vầy** (tiêu đề, icon cài đặt, manifest, thiệp, tệp sao lưu). Khóa dữ liệu giữ nguyên để bản sao lưu cũ vẫn nhập được.
 - Mục mới **Xuân Sum Vầy**: danh sách người thân (tối đa 40), con giáp và tuổi mụ 2027, nhãn “Năm tuổi”, tích đã chúc Tết / lì xì / hỏi thăm, tạo thiệp hoặc mở lì xì cho đúng người, 16 gợi ý hoạt động sum vầy. Có trong sao lưu JSON.

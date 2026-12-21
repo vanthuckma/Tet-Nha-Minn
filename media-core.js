@@ -16,6 +16,19 @@
         if(items.some(m=>m.name===file.name&&m.size===file.size))return 'Tệp này đã có trong thư viện.';
         return '';
     }
-    const api={MAX_COUNT,MAX_FILE,MAX_TOTAL,kind,check};
+    // Danh sách video/nhạc trong thư mục videos/ (tệp videos.json do update.bat tạo).
+    const FOLDER_MAX=200;
+    function folderEntries(raw){
+        const list=Array.isArray(raw)?raw:(raw&&Array.isArray(raw.items)?raw.items:[]);
+        const seen=new Set();
+        return list.filter(x=>x&&typeof x.file==='string'&&x.file.length<=200&&!/[\\/]|^\.|\.\./.test(x.file)&&kind({name:x.file,size:1})&&!seen.has(x.file)&&seen.add(x.file))
+            .slice(0,FOLDER_MAX).map(x=>({
+                id:'folder:'+x.file,file:x.file,folder:true,kind:kind({name:x.file,size:1}),
+                name:(typeof x.title==='string'&&x.title.trim()?x.title.trim():x.file.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ')).slice(0,160),
+                size:Number.isFinite(x.size)&&x.size>0?x.size:0,
+                url:'./videos/'+encodeURIComponent(x.file)
+            }));
+    }
+    const api={MAX_COUNT,MAX_FILE,MAX_TOTAL,FOLDER_MAX,kind,check,folderEntries};
     if(typeof module==='object'&&module.exports)module.exports=api;else root.MediaCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

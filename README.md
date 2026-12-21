@@ -1,4 +1,4 @@
-# Tết Nhà Minn · Xuân Sum Vầy — v2.0.0
+# Tết Nhà Minn · Xuân Sum Vầy
 
 Ứng dụng Tết cho cả gia đình, chạy trên điện thoại như một app (PWA): mở lì xì, làm thiệp chúc Tết, chúc Tết từng người thân, tìm hiểu văn hóa Tết Việt, trò chơi và góc cho bé. Xuân Đinh Mùi 2027.
 
@@ -18,7 +18,7 @@ Không backend, không tài khoản, không quảng cáo. Mọi dữ liệu nằ
 | 🐐 Bé đón Tết | 22 thẻ khám phá, 11 truyện, 11 bài thơ, nghe đọc bằng giọng tiếng Việt của máy. |
 | 🏡 Tết gia đình | Việc cần chuẩn bị, album ảnh lưu trên máy (12 ảnh). |
 | 📅 Lịch Tết | Đếm ngược, giờ Việt Nam – Nhật Bản, 9 mốc Tết 2027. |
-| ♫ Nhạc & video xuân | Phát nhạc/video từ tệp của bạn, lưu trên máy (IndexedDB). |
+| ♫ Nhạc & video xuân | **Video của nhà Minn**: video đặt sẵn trong thư mục `videos/` của app, xem trực tuyến hoặc “Lưu máy” để xem offline. Ngoài ra thêm nhạc/video từ điện thoại, lưu trên máy (IndexedDB). |
 | ⚙ Cài đặt | Tên gia đình, kiểm tra offline, cài app, sao lưu/khôi phục JSON. |
 
 Trên điện thoại: thanh dưới có **Trang chủ · Lì xì · Thiệp · Sum vầy · Thêm**; nút **Thêm** mở toàn bộ tính năng.
@@ -33,6 +33,22 @@ Trên điện thoại: thanh dưới có **Trang chủ · Lì xì · Thiệp · 
 - **Android:** mở bằng Chrome → menu ⋮ → **Cài đặt ứng dụng** / Thêm vào màn hình chính.
 - Mở app một lần khi có mạng, vào Cài đặt → Kiểm tra offline, đợi báo “Đã sẵn sàng offline (37/37)”.
 - Khi có bản mới, app hiện nút **Cập nhật**.
+
+## Cập nhật app bằng update.bat
+Nháy đúp **update.bat** trong thư mục app. Script sẽ:
+1. Quét thư mục `videos/` và tạo lại danh sách `videos/videos.json` (báo lỗi nếu có tệp > 100 MB).
+2. Nếu không có gì thay đổi thì dừng, báo “đã là bản mới nhất”.
+3. Tăng phiên bản trong `release.js` (mặc định 2.1.0 → 2.1.1), chạy kiểm thử; nếu kiểm thử lỗi thì trả lại phiên bản cũ và dừng.
+4. Hỏi một dòng ghi chú, ghi vào CHANGELOG.md, commit và đẩy lên GitHub. Điện thoại sẽ thấy nút **Cập nhật** sau 1–2 phút.
+
+Tùy chọn (chạy trong PowerShell/Command Prompt tại thư mục app): `update.bat minor`, `update.bat major`, `update.bat check` (chỉ quét video và kiểm thử, không đẩy lên).
+
+## Thêm video vào app
+1. Chép tệp `.mp4` (khuyên dùng H.264/AAC) vào thư mục **videos**. Cũng nhận .m4v, .mov, .webm, .mp3, .m4a…
+2. Nháy đúp **update.bat**.
+3. Mở app → Nhạc & video xuân → **Video của nhà Minn**.
+
+Tên tệp là tên hiển thị (`-` và `_` thành khoảng trắng). Mỗi tệp tối đa 100 MB, nên dưới 50 MB; tổng dưới 900 MB. App trên GitHub Pages là công khai: chỉ để video của gia đình hoặc video được phép chia sẻ. Xem thêm `videos/HUONG-DAN.txt`.
 
 ## Dữ liệu
 - Lưu trong trình duyệt của từng máy; không đồng bộ giữa các máy.
@@ -52,13 +68,12 @@ Trên điện thoại: thanh dưới có **Trang chủ · Lì xì · Thiệp · 
 | state-core.js | Kiểm tra, chuẩn hóa dữ liệu, sao lưu |
 | release.js, sw.js, pwa.js | Phiên bản, danh sách tệp offline, cài đặt và cập nhật |
 | assets/ | Tranh minh họa, icon, font Playfair Display (OFL, có bộ chữ tiếng Việt) |
+| update.bat, tools/update.ps1 | Cập nhật app lên GitHub |
+| videos/ | Video/nhạc đặt sẵn, danh sách videos.json do update.bat tạo |
 | tests/ | Kiểm thử chỉ cần Node: `node tests/run.cjs` |
 
 ### Phát hành bản mới
-1. Sửa mã/nội dung.
-2. Tăng `VERSION` trong `release.js`; thêm tệp mới vào `FILES` (test sẽ báo nếu quên).
-3. `node tests/run.cjs`
-4. Ghi CHANGELOG.md, commit và push lên `main`. GitHub Pages tự cập nhật.
+Chạy `update.bat` (xem phần trên). Khi thêm tệp JS/CSS/ảnh mới, thêm vào `FILES` trong `release.js` (test sẽ báo nếu quên).
 
 ## Hướng cải tiến
 Xem [ROADMAP.md](ROADMAP.md).
