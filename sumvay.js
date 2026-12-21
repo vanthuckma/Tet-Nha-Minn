@@ -45,7 +45,7 @@ function sumVayScreen(){
         <div class="row between"><h2>Người thân</h2>${members.length?tabs([['all','Tất cả'],['todo','Còn thiếu']],sumVayFilter,'sv-filter'):''}</div>
         ${shown.length?`<ul class="sv-list">${shown.map(m=>{const cc=SV.canChi(m.year);return `<li class="sv-member">
             <div class="sv-avatar" aria-hidden="true">${cc?cc.animal:'🏮'}</div>
-            <div class="sv-info"><b>${esc(m.name)}</b>${SV.isBirthYearOfSheep(m.year)?'<span class="pill sv-badge">Năm tuổi 🐐</span>':''}<small>${memberLine(m)}</small>
+            <div class="sv-info"><b>${esc(m.name)}</b>${SV.isBirthYearOfSheep(m.year)?'<span class="pill sv-badge">Năm tuổi 🐐</span>':''}${m.year&&SV.ages(m.year).mu>=60&&SV.ages(m.year).mu%10===0?`<a class="pill sv-badge sv-tho" href="#mungtho">Mừng thọ ${SV.ages(m.year).mu} 🍑</a>`:''}<small>${memberLine(m)}</small>
                 <div class="sv-checks">
                     <button class="sv-check ${m.wished?'on':''}" data-action="sv-toggle" data-value="wished" data-id="${esc(m.id)}" aria-pressed="${m.wished}">💌 Chúc Tết</button>
                     <button class="sv-check ${m.lixi?'on':''}" data-action="sv-toggle" data-value="lixi" data-id="${esc(m.id)}" aria-pressed="${m.lixi}">🧧 Lì xì</button>

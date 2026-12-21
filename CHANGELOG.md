@@ -1,4 +1,10 @@
 # Nhật ký phiên bản
+## 2.2.0 — Mừng thọ & 8 mẫu thiệp
+- Mục mới **Mừng thọ** (mặc định “Mừng thọ Cha 70 tuổi”, đổi được tên gọi và mốc 60/70/75/80/85/90/100): thông tin buổi lễ, đếm ngày, 12 việc chuẩn bị, sổ lời chúc của con cháu (gợi ý lời chúc, đọc to, làm thiệp, sao chép, tải .txt), “Hành trình 70 năm” theo năm, gợi ý chương trình 8 bước và lưu ý phong tục. Ngày lễ hiện trong Lịch Tết; người thân tròn 60/70/80… tuổi mụ có nhãn Mừng thọ trong Sum vầy.
+- Thêm nhóm 16 lời chúc **Mừng thọ** (tổng 144 lời chúc, 10 nhóm).
+- Thêm 4 mẫu thiệp vẽ mới: **Đêm giao thừa**, **Mừng thọ an khang**, **Sen hồng an nhiên**, **Phú Sĩ mai vàng** (tổng 8 mẫu). Trên điện thoại, mẫu thiệp xếp thành dải vuốt ngang.
+- Số trên tiêu đề và trên thiệp PNG dùng kiểu số thẳng hàng (“70” thay vì “7o”).
+- Trang chủ có hai thẻ lớn Sum vầy và Mừng thọ; phím tắt Mừng thọ khi cài app. Cache offline 44 tài nguyên. Test mới cho Mừng thọ.
 ## 2.1.0 — Video của nhà Minn & update.bat
 - Thư mục **videos/**: bỏ MP4 (hoặc nhạc) vào, chạy update.bat là video hiện ở Nhạc & video xuân → “Video của nhà Minn”. Xem trực tuyến, hoặc “Lưu máy” để xem offline; danh sách được nhớ khi offline.
 - **update.bat**: quét thư mục videos (chặn tệp > 100 MB), tăng phiên bản, chạy kiểm thử (lỗi thì hoàn tác), ghi CHANGELOG, commit và đẩy lên GitHub; báo “đã là bản mới nhất” khi không có thay đổi. Tùy chọn minor/major/check.

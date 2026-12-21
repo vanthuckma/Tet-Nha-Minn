@@ -8,7 +8,7 @@ for(const text of ['Chúc mừng năm mới!','Chúc bạn và gia đình năm m
     assert(layout.lines.every(s=>measure(s,layout.size)<=740));
     assert.equal(layout.lines.join('').replace(/\s/g,''),text.replace(/\s/g,''));
 }
-for(const asset of ['card-mai','card-red','card-peach','card-jade']){
+for(const asset of ['card-mai','card-red','card-peach','card-jade','card-night','card-tho','card-lotus','card-fuji']){
     assert(fs.statSync('assets/'+asset+'.webp').size>1000);
     assert(require('../release.js').FILES.includes('./assets/'+asset+'.webp'));
 }

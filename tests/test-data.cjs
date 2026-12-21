@@ -3,8 +3,8 @@ let ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('data.
 let d=ctx.window.TET;
 assert.equal(d.year,2027);
 const wishes=Object.values(d.wishes).flat();
-assert.equal(Object.keys(d.wishes).length,9);
-assert.equal(wishes.length,128);
+assert.equal(Object.keys(d.wishes).length,10);
+assert.equal(wishes.length,144);
 assert.equal(new Set(wishes).size,wishes.length);
 assert(wishes.every(w=>w.trim().length>0&&w.length<=480));
 assert.equal(d.luckyWishes.length,36);
@@ -33,4 +33,4 @@ for(const i of manifest.icons)assert.ok(fs.existsSync(''+i.src));
 let files=require('../release.js').FILES;
 for(let path of files)assert.ok(fs.existsSync(''+path),path);
 for(const name of ['flowers','cake','lixi','family','market','lion'])assert.ok(files.includes('./assets/tet-'+name+'.webp'));
-console.log('PASS: 128 unique wishes, 42 fortunes, 42 quiz + shuffled answer mapping, original data unchanged, offline art.');
+console.log('PASS: 144 unique wishes (10 nhóm, có Mừng thọ), 42 fortunes, 42 quiz + shuffled answer mapping, original data unchanged, offline art.');

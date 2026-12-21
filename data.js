@@ -386,3 +386,37 @@ window.TET.quizRound=function(shuffle,limit=10){
         return [q[0],choices.map(c=>c.label),choices.findIndex(c=>c.correct),q[3]];
     });
 };
+
+// v2.2 — Mừng thọ. Lời chúc, việc chuẩn bị và gợi ý chương trình viết mới cho nhà Minn.
+(function(D){
+    D.wishes['Mừng thọ']=[
+        'Mừng thọ Cha tròn bảy mươi xuân. Con cháu kính chúc Cha luôn mạnh khỏe, an vui, mãi là cây cao bóng cả của cả nhà.',
+        'Bảy mươi năm Cha vất vả vì gia đình. Hôm nay con chỉ mong Cha được nghỉ ngơi, vui cười và sống thật khỏe bên con cháu.',
+        'Chúc Cha phúc như Đông Hải, thọ tỷ Nam Sơn; mỗi mùa xuân về lại thêm một mùa sum vầy bên con cháu.',
+        'Kính chúc Cha thân tâm an lạc, ăn ngon ngủ yên, mỗi ngày đều có niềm vui nhỏ để mỉm cười.',
+        'Cảm ơn Cha đã dạy con biết sống tử tế và chăm chỉ. Chúc Cha bách niên giai lão, vui khỏe cùng Mẹ.',
+        'Mừng Cha bước sang tuổi bảy mươi. Chúc Cha thật nhiều sức khỏe để còn đi chơi xa, kể chuyện cho cháu nghe thật nhiều năm nữa.',
+        'Xưa nay hiếm người bảy mươi, nhà mình có Cha là phúc lớn. Con cháu kính chúc Cha trường thọ, an khang.',
+        'Chúc Cha mạnh như cây tùng, xanh như cây bách, lòng luôn thanh thản như trời xuân.',
+        'Con cháu xa nhà vẫn hướng về Cha. Chúc Cha bình an, khỏe mạnh, mọi điều như ý trong ngày vui mừng thọ.',
+        'Cha ơi, chúc Cha tuổi mới thêm vui, thêm khỏe, thêm những buổi sáng uống trà bình yên bên hiên nhà.',
+        'Cháu chúc ông thật khỏe, thật vui, sống lâu trăm tuổi để chơi với cháu thật lâu ạ!',
+        'Kính chúc Cha phúc thọ song toàn, con hiền cháu thảo, gia đình mãi đầm ấm, yêu thương.',
+        'Bảy mươi mùa xuân đi qua, Cha vẫn là chỗ dựa vững vàng của cả nhà. Chúc Cha luôn an vui và được yêu thương như Cha đã yêu thương chúng con.',
+        'Chúc Cha mỗi năm một khỏe, mỗi ngày một vui, tiếng cười của Cha luôn vang trong ngôi nhà mình.',
+        'Nhân ngày mừng thọ, con kính chúc Cha sức khỏe dồi dào, trí tuệ minh mẫn, sống vui sống khỏe bên con cháu.',
+        'Mừng thọ thất tuần, kính chúc Cha an khang trường thọ, vạn sự cát tường.'
+    ];
+    D.thoTasks=['Chọn ngày, giờ và mời họ hàng','Đặt áo thọ / khăn thọ cho Cha','Chuẩn bị bánh thọ hoặc mâm đào tiên','Lên thực đơn, đặt cỗ hoặc nhà hàng','Trang trí: chữ Thọ, hoa, phông chụp ảnh','Mỗi người con, cháu chuẩn bị một lời chúc','Chuẩn bị quà mừng thọ','Làm album / video “Hành trình 70 năm”','Hẹn giờ gọi video cho người ở xa','Người chụp ảnh và quay phim','In thiệp mời hoặc gửi thiệp mừng thọ','Sắp xếp chỗ ngồi thoải mái cho Cha'];
+    D.thoProgram=[
+        ['Đón khách','Con cháu đón họ hàng, khách mời; mời trà, mứt.'],
+        ['Mời Cha ngồi ghế chính','Cha mặc áo thọ, ngồi giữa; nếu còn Mẹ thì Cha Mẹ ngồi cạnh nhau.'],
+        ['Thắp hương báo cáo tổ tiên','Nếu gia đình giữ phong tục này: người con trưởng thắp hương, báo cáo việc mừng thọ.'],
+        ['Con cháu chúc thọ','Lần lượt theo vai: con trưởng, các con, dâu rể, rồi các cháu. Mỗi người một lời chúc ngắn.'],
+        ['Cha phát biểu','Cha cảm ơn và dặn dò con cháu. Nên chuẩn bị micro hoặc để mọi người ngồi gần.'],
+        ['Cắt bánh, nâng ly','Cả nhà hát mừng, cắt bánh thọ, chụp ảnh chung đại gia đình.'],
+        ['Dùng cơm, trò chuyện','Xem lại album / video “Hành trình 70 năm”, kể chuyện xưa.'],
+        ['Tiễn khách','Cảm ơn khách, gửi quà hoặc lộc cho người đến dự.']
+    ];
+    D.thoTimelineIdeas=['Năm Cha sinh ra và quê hương','Ngày Cha đi học, đi làm đầu tiên','Ngày Cha Mẹ cưới nhau','Năm sinh từng người con','Lần đầu Cha lên chức ông','Chuyến đi đáng nhớ nhất của cả nhà','Thành tựu Cha tự hào nhất'];
+})(window.TET);

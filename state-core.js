@@ -37,6 +37,8 @@
         out.decor=array(raw.decor,x=>ornamentSet.includes(x),20);
         const svc=typeof SumVayCore!=='undefined'?SumVayCore:(typeof require==='function'?require('./sumvay-core.js'):null);
         out.members=svc?svc.normalizeMembers(raw.members):[];
+        const tc=typeof ThoCore!=='undefined'?ThoCore:(typeof require==='function'?require('./tho-core.js'):null);
+        if(tc)out.tho=tc.normalize(raw.tho,(base.tho&&Array.isArray(base.tho.tasks)?base.tho.tasks:[]).map(t=>t.text));
         return out;
     }
     function validBackup(raw,L){

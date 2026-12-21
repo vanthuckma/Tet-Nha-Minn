@@ -10,8 +10,9 @@ Không backend, không tài khoản, không quảng cáo. Mọi dữ liệu nằ
 | Mục | Nội dung |
 |---|---|
 | 🧧 Lì xì đầu năm | Chuẩn bị bao (tiền, quà, lời chúc, 1–36 bao), xáo và mở từng bao không hoàn lại, ghi người nhận, lịch sử và tải CSV. Chỉ để vui trong gia đình, không thanh toán hay chuyển tiền. |
-| 💌 Thiệp & lời chúc | 4 mẫu tranh Dê Bông, 128 lời chúc theo 9 đối tượng (có Việt–Nhật, Xa quê), xuất ảnh PNG 1080×1350, chia sẻ qua Messenger/Zalo/LINE bằng menu chia sẻ của máy. |
+| 💌 Thiệp & lời chúc | 8 mẫu thiệp (4 tranh Dê Bông + Đêm giao thừa, Mừng thọ, Sen hồng, Phú Sĩ mai vàng), 144 lời chúc theo 10 nhóm (có Việt–Nhật, Xa quê, Mừng thọ), xuất ảnh PNG 1080×1350, chia sẻ qua Messenger/Zalo/LINE bằng menu chia sẻ của máy. |
 | 🏮 **Xuân Sum Vầy** (mới) | Danh sách người thân: quan hệ, năm sinh → con giáp, tuổi mụ 2027, đánh dấu “Năm tuổi”. Tích đã chúc Tết / đã lì xì / đã hỏi thăm. Một chạm để tạo thiệp đúng đối tượng hoặc mở lì xì cho người đó. 16 gợi ý hoạt động sum vầy (có gợi ý cho gia đình ở Nhật). |
+| 🍑 **Mừng thọ** (mới) | Lễ mừng thọ Cha 70 tuổi (đổi được người và mốc tuổi): đếm ngày, việc chuẩn bị, sổ lời chúc con cháu, hành trình cuộc đời, chương trình buổi lễ, tạo thiệp mừng thọ một chạm. |
 | 🌼 Cây lộc xuân | 42 thông điệp đầu năm, ưu tiên lộc chưa hái. |
 | 🎲 Trò chơi Tết | Lật thẻ, đố vui (kho 42 câu, 10 câu/lượt), gói bánh chưng, trang trí cây xuân. |
 | 📖 Văn hóa & ẩm thực | 24 phong tục, 12 món Tết kèm gợi ý khi sống ở Nhật. |
@@ -31,7 +32,7 @@ Trên điện thoại: thanh dưới có **Trang chủ · Lì xì · Thiệp · 
 ## Cài lên điện thoại
 - **iPhone/iPad:** mở link bằng Safari → nút Chia sẻ → **Thêm vào Màn hình chính**.
 - **Android:** mở bằng Chrome → menu ⋮ → **Cài đặt ứng dụng** / Thêm vào màn hình chính.
-- Mở app một lần khi có mạng, vào Cài đặt → Kiểm tra offline, đợi báo “Đã sẵn sàng offline (37/37)”.
+- Mở app một lần khi có mạng, vào Cài đặt → Kiểm tra offline, đợi báo “Đã sẵn sàng offline (44/44)”.
 - Khi có bản mới, app hiện nút **Cập nhật**.
 
 ## Cập nhật app bằng update.bat
@@ -64,6 +65,8 @@ Tên tệp là tên hiển thị (`-` và `_` thành khoảng trắng). Mỗi t�
 | lucky-core.js, lucky.js, lucky.css | Lì xì |
 | card-core.js, cards.js, cards.css | Thiệp và xuất ảnh |
 | sumvay-core.js, sumvay.js, sumvay.css | Xuân Sum Vầy (can chi, tuổi mụ, danh sách người thân) |
+| tho-core.js, tho.js, tho.css | Mừng thọ |
+| tools/card-art/ | Mã vẽ 4 mẫu thiệp mới (SVG → WebP) |
 | media-core.js, media.js, media.css | Nhạc & video |
 | state-core.js | Kiểm tra, chuẩn hóa dữ liệu, sao lưu |
 | release.js, sw.js, pwa.js | Phiên bản, danh sách tệp offline, cài đặt và cập nhật |

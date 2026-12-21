@@ -1,4 +1,7 @@
-# Kiểm tra trước phát hành — Tết Nhà Minn · Xuân Sum Vầy v2.0.0
+# Kiểm tra trước phát hành — Tết Nhà Minn · Xuân Sum Vầy v2.2.0
+Ngày kiểm tra: 21/12/2026. Test Node 9/9 bộ đạt; offline 44/44; không tràn ngang ở 360/375/768 px. Mừng thọ: nhập thông tin, tích việc, thêm 2 lời chúc, thêm 2 mốc hành trình, tạo thiệp từ lời chúc (điền đúng tiêu đề, người nhận, người gửi, mẫu Mừng thọ), xuất PNG; 4 mẫu thiệp mới hiển thị đúng chữ tiếng Việt. Chưa thử trên điện thoại thật.
+
+## v2.0.0
 Ngày kiểm tra: 21/12/2026 (Nhật Bản)
 
 | Phạm vi | Kết quả |

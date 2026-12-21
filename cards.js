@@ -5,7 +5,11 @@ const cardThemes = {
     gold: { name: 'Mai vàng may mắn', note: 'Tài lộc · may mắn', src: './assets/card-mai.webp', ink: '#72301d', accent: '#a3541b', center: 540 },
     red: { name: 'Đỏ son an khang', note: 'Thịnh vượng · như ý', src: './assets/card-red.webp', ink: '#fff4d5', accent: '#ffe09b', center: 540 },
     peach: { name: 'Hồng đào yêu thương', note: 'Yêu thương · hạnh phúc', src: './assets/card-peach.webp', ink: '#792f40', accent: '#a2474f', center: 540 },
-    jade: { name: 'Xanh ngọc sum vầy', note: 'Bình an · đoàn viên', src: './assets/card-jade.webp', ink: '#263e29', accent: '#4b6236', center: 565 }
+    jade: { name: 'Xanh ngọc sum vầy', note: 'Bình an · đoàn viên', src: './assets/card-jade.webp', ink: '#263e29', accent: '#4b6236', center: 565 },
+    night: { name: 'Đêm giao thừa', note: 'Pháo hoa · đoàn viên', src: './assets/card-night.webp', ink: '#fff1cf', accent: '#ffcf6e', center: 540 },
+    tho: { name: 'Mừng thọ an khang', note: 'Phúc thọ · trường xuân', src: './assets/card-tho.webp', ink: '#7a1f22', accent: '#a8782a', center: 540 },
+    lotus: { name: 'Sen hồng an nhiên', note: 'Thanh tịnh · an yên', src: './assets/card-lotus.webp', ink: '#2f4a3a', accent: '#b9506d', center: 540 },
+    fuji: { name: 'Phú Sĩ mai vàng', note: 'Việt – Nhật · gần nhau', src: './assets/card-fuji.webp', ink: '#23324d', accent: '#b8402f', center: 540 }
 };
 const cardImages = new Map();
 let cardRenderVersion = 0;
@@ -59,7 +63,8 @@ function drawCard(canvas, image, data, theme) {
     g.drawImage(image,0,0,1080,1350);
     g.textAlign='center';
     g.textBaseline='top';
-    const serif='"Playfair Display", Georgia, "Times New Roman", serif';
+    // Chữ số lấy từ font có số thẳng hàng ("70" thay vì "7o" kiểu cổ của Playfair).
+    const serif='"Playfair NoDigits", "Times New Roman", "Noto Serif", "Droid Serif", serif';
     const sans='-apple-system, BlinkMacSystemFont, Arial, sans-serif';
     function block(text, y, width, height, max, min, family, weight, color, spacing=1.28) {
         if (!text.trim()) return 0;
@@ -102,7 +107,7 @@ async function updateCardPreview() {
     try {
         const img=await getCardImage(theme.src);
         // Vietnamese headings need the bundled serif before drawing to canvas.
-        try{if(document.fonts?.load)await Promise.race([Promise.all([document.fonts.load('bold 60px "Playfair Display"','Tết Mừng Xuân'),document.fonts.load('italic 30px "Playfair Display"','Thương gửi')]),new Promise(r=>setTimeout(r,1500))])}catch{}
+        try{if(document.fonts?.load)await Promise.race([Promise.all([document.fonts.load('bold 60px "Playfair NoDigits"','Tết Mừng Xuân'),document.fonts.load('italic 30px "Playfair NoDigits"','Thương gửi')]),new Promise(r=>setTimeout(r,1500))])}catch{}
         if(version!==cardRenderVersion||!canvas.isConnected)return;
         drawCard(canvas,img,data,theme);
         await new Promise(resolve=>setTimeout(resolve,120));

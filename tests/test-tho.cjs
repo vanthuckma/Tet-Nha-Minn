@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict'),T=require('../tho-core.js'),S=require('../state-core.js'),L=require('../lucky-core.js');
+global.window={};require('../data.js');const D=window.TET;
+assert.equal(D.wishes['Mừng thọ'].length,16);assert(D.thoTasks.length>=8);assert(D.thoProgram.every(p=>p.length===2));
+const def=T.defaults(D.thoTasks);assert.equal(def.age,70);assert.equal(def.tasks.length,D.thoTasks.length);
+assert.deepEqual(T.ageInfo(1958),{mu:70,tron:69});assert.equal(T.birthYearFor(70),1958);assert.equal(T.ageInfo(1800),null);
+assert.equal(T.daysUntil('2027-02-10',new Date(2027,1,6)),4);assert.equal(T.daysUntil('2027-02-06',new Date(2027,1,6,23)),0);assert.equal(T.daysUntil('bad'),null);
+const n=T.normalize({name:'',year:3000,age:71,date:'2027-13-45',tasks:[{text:'A',done:true},{text:''},null],wishes:[{text:'Chúc',from:'Con'},{text:''}],timeline:[{year:1958,text:'Sinh'},{year:1700,text:'x'}]},D.thoTasks);
+assert.equal(n.name,'Cha');assert.equal(n.year,0);assert.equal(n.age,70);assert.equal(n.date,'');
+assert.equal(n.tasks.length,1);assert.equal(n.tasks[0].done,true);assert.equal(n.wishes.length,1);assert.equal(n.timeline.length,1);
+assert.equal(T.normalize(null,D.thoTasks).tasks.length,D.thoTasks.length);
+assert.equal(T.makeWish('A','  '),null);assert.equal(T.makeEvent('abc','x'),null);assert(T.makeEvent('1980','Cưới'));
+const a=T.makeWish('A','x'),b=T.makeWish('B','y');assert.notEqual(a.id,b.id);
+const txt=T.exportText({...def,full:'Nguyễn Văn A',year:1958,date:'2027-02-08',wishes:[{from:'Con',text:'Chúc Cha khỏe'}],timeline:[{year:1985,text:'B'},{year:1958,text:'A'}]});
+assert(txt.startsWith('MỪNG THỌ CHA 70 TUỔI'));assert(txt.includes('08/02/2027'));assert(txt.indexOf('1958: A')<txt.indexOf('1985: B'));
+const base={name:'',pool:[{type:'wish',value:'Chúc mừng năm mới!'}],history:[],tasks:[],album:[],fortunes:[],favorites:[],decor:[],members:[],tho:def};
+const st=S.normalize({tho:{name:'Bố',year:1958,wishes:[{from:'Na',text:'Chúc ông'}]}},base,L);
+assert.equal(st.tho.name,'Bố');assert.equal(st.tho.wishes.length,1);assert.equal(S.normalize({},base,L).tho.tasks.length,D.thoTasks.length);
+console.log('Mừng thọ: tuổi mụ, đếm ngày, dữ liệu lỗi, sổ lời chúc, xuất văn bản PASS');

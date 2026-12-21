@@ -2,14 +2,14 @@
    Increment VERSION on every release, even a CSS-only change. */
 (function(root){
     'use strict';
-    const VERSION='2.1.0';
+    const VERSION='2.2.0';
     const FILES=Object.freeze([
       './index.html','./style.css','./data.js','./app.js','./state-core.js',
       './release.js','./pwa.js','./lucky.js','./lucky-core.js','./lucky.css',
-      './cards.js','./card-core.js','./cards.css','./media.js','./media-core.js','./media.css','./sumvay-core.js','./sumvay.js','./sumvay.css','./manifest.webmanifest',
+      './cards.js','./card-core.js','./cards.css','./media.js','./media-core.js','./media.css','./sumvay-core.js','./sumvay.js','./sumvay.css','./tho-core.js','./tho.js','./tho.css','./manifest.webmanifest',
       './assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png','./assets/icon-maskable-512.png','./assets/fonts/playfair-vi.woff2','./assets/fonts/playfair-latin.woff2',
       './assets/hero.webp','./assets/card-mai.webp','./assets/card-red.webp',
-      './assets/card-peach.webp','./assets/card-jade.webp',
+      './assets/card-peach.webp','./assets/card-jade.webp','./assets/card-night.webp','./assets/card-tho.webp','./assets/card-lotus.webp','./assets/card-fuji.webp',
       './assets/tet-flowers.webp','./assets/tet-cake.webp','./assets/tet-lixi.webp','./assets/tet-family.webp','./assets/tet-market.webp','./assets/tet-lion.webp'
     ]);
     const prefix=scope=>'tet-nha-minh-2027::'+scope+'::';
