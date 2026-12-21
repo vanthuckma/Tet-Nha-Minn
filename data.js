@@ -1,4 +1,4 @@
-/* Tết Nhà Mình — học liệu và lời chúc nguyên bản, dễ mở rộng theo năm. */
+/* Tết Nhà Minn · Xuân Sum Vầy — học liệu và lời chúc nguyên bản, dễ mở rộng theo năm. */
 window.TET = {
   year: 2027, name: 'Đinh Mùi', event: '2027-02-06T00:00:00+07:00',
   wishes: {

@@ -1,4 +1,24 @@
-# Kiểm tra trước phát hành — Tết Nhà Mình 2027 v1.3.0
+# Kiểm tra trước phát hành — Tết Nhà Minn · Xuân Sum Vầy v2.0.0
+Ngày kiểm tra: 21/12/2026 (Nhật Bản)
+
+| Phạm vi | Kết quả |
+|---|---|
+| Kiểm thử Node (`node tests/run.cjs`) | 7/7 bộ đạt, gồm bộ mới Sum vầy |
+| Offline (Chrome, localhost) | “Đã sẵn sàng offline (37/37 tài nguyên)” |
+| Màn hình 360, 375, 390, 768 px | 14 màn hình không tràn ngang, không lỗi JavaScript |
+| Font tiếng Việt | Tiêu đề và thiệp PNG hiển thị đúng dấu (trước đây bị tách dấu trên Windows/Chrome) |
+| Sum vầy | Thêm 4 người, tích trạng thái, tạo thiệp (điền sẵn tên + nhóm lời chúc), mở lì xì (điền sẵn người nhận), lưu sau tải lại |
+| Menu “Thêm” | Mở đủ 12 tính năng, đóng khi chọn |
+| iPhone/Android thật | Chưa thử trực tiếp — làm theo checklist bên dưới sau khi bật GitHub Pages |
+
+## Checklist trên điện thoại
+1. Mở https://vanthuckma.github.io/Tet-Nha-Minn/ bằng Safari (iPhone) hoặc Chrome (Android).
+2. Thêm vào màn hình chính, mở từ icon, Cài đặt → Kiểm tra offline (37/37).
+3. Bật chế độ máy bay, mở lại app, thử lì xì, thiệp, Sum vầy.
+4. Tạo thiệp, bấm Gửi → chọn Messenger/Zalo/LINE.
+
+---
+## Lịch sử: Kiểm tra trước phát hành — Tết Nhà Mình 2027 v1.3.0
 Ngày kiểm tra: 21/12/2026 (Nhật Bản)
 
 | Phạm vi | Kết quả |

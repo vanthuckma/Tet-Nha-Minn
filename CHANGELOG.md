@@ -1,4 +1,11 @@
 # Nhật ký phiên bản
+## 2.0.0 — Tết Nhà Minn · Xuân Sum Vầy
+- Đổi tên app thành **Tết Nhà Minn · Xuân Sum Vầy** (tiêu đề, icon cài đặt, manifest, thiệp, tệp sao lưu). Khóa dữ liệu giữ nguyên để bản sao lưu cũ vẫn nhập được.
+- Mục mới **Xuân Sum Vầy**: danh sách người thân (tối đa 40), con giáp và tuổi mụ 2027, nhãn “Năm tuổi”, tích đã chúc Tết / lì xì / hỏi thăm, tạo thiệp hoặc mở lì xì cho đúng người, 16 gợi ý hoạt động sum vầy. Có trong sao lưu JSON.
+- Sửa lỗi chữ tiêu đề tiếng Việt bị tách dấu (Georgia không đủ ký tự tiếng Việt): dùng font Playfair Display có bộ tiếng Việt, đóng gói kèm app để chạy offline; thiệp PNG cũng dùng font này.
+- Điện thoại: thanh dưới mới (Trang chủ · Lì xì · Thiệp · Sum vầy · Thêm), menu **Thêm** mở mọi tính năng; ô nhập cỡ 16px để iPhone không tự phóng to; tiêu đề app hai dòng.
+- PWA: icon maskable cho Android, phím tắt (Lì xì, Thiệp, Sum vầy), id/orientation/categories. Cache offline 37 tài nguyên.
+- Thêm test Sum vầy (can chi, tuổi mụ, ánh xạ quan hệ → nhóm lời chúc, dữ liệu lỗi). README, ROADMAP mới.
 ## 1.4.0 — Xuân sum vầy
 - Nâng chất lượng nội dung; không thêm tab hoặc trò chơi mới. 128 lời chúc, 60 lời chúc lì xì, 42 lộc, 24 phong tục, 12 món, 22 thẻ, 11 truyện, 11 thơ, 42 câu đố.
 - 6 tranh minh họa Tết Việt, chọn mẫu lời chúc trực tiếp, câu đố theo lượt 10 câu và đảo đáp án, hái lộc ưu tiên thông điệp chưa có trong lịch sử.

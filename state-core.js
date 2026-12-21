@@ -35,6 +35,8 @@
         out.fortunes=array(raw.fortunes,f=>Array.isArray(f)&&f.length===2&&f.every(v=>typeof v==='string'),40).map(f=>[text(f[0],80),text(f[1],300)]);
         out.favorites=array(raw.favorites,x=>typeof x==='string'&&x.trim(),60).map(x=>text(x,480));
         out.decor=array(raw.decor,x=>ornamentSet.includes(x),20);
+        const svc=typeof SumVayCore!=='undefined'?SumVayCore:(typeof require==='function'?require('./sumvay-core.js'):null);
+        out.members=svc?svc.normalizeMembers(raw.members):[];
         return out;
     }
     function validBackup(raw,L){

@@ -1,6 +1,6 @@
 .media-banner{display:grid;grid-template-columns:minmax(0,1fr) 145px;gap:18px;align-items:center;background:#fff2d7;overflow:hidden}
 .media-banner img{width:100%;height:auto;max-height:184px;object-fit:cover;border-radius:14px;box-shadow:0 4px 14px #72301d20}
-.media-banner h2{font-family:Georgia,serif;color:#982e40;font-size:1.55rem;margin:5px 0}
+.media-banner h2{font-family:var(--serif);color:#982e40;font-size:1.55rem;margin:5px 0}
 .media-banner p{margin:5px 0 16px}
 .media-file-label{cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .media-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}

@@ -1,0 +1,60 @@
+/* Xuân Sum Vầy + điều hướng di động */
+.sv-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sv-stat b{display:block;font:700 26px var(--serif);color:var(--red);line-height:1.1}
+.sv-stat span{font-size:13px;color:var(--muted);font-weight:650}
+.sv-stat .progress{height:7px;margin:8px 0 0}
+.sv-list{list-style:none;margin:6px 0 0;padding:0}
+.sv-member{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sv-member:last-child{border-bottom:0}
+.sv-avatar{flex:none;width:48px;height:48px;border-radius:15px;background:#f8e7d3;display:grid;place-items:center;font-size:26px}
+.sv-info{flex:1;min-width:0}
+.sv-info>b{font-size:16px;margin-right:6px}
+.sv-info>small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.sv-badge{font-size:11px;padding:2px 8px;vertical-align:2px}
+.sv-checks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.sv-check{border:1px solid var(--line);background:#fffaf1;color:#7a6556;border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:650;min-height:36px}
+.sv-check.on{background:#e3f0df;border-color:#a9c9a6;color:#2f6548}
+.sv-check.on::after{content:" ✓"}
+.sv-actions{display:flex;flex-wrap:wrap;gap:6px}
+.sv-actions .btn.small{min-height:36px;padding:6px 12px;font-size:12.5px}
+.sv-del{margin-left:auto;width:36px;padding:0!important;color:#a06a57}
+.sv-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv-form-row .field{margin:6px 0 13px}
+.sv-idea-body{display:flex;gap:14px;align-items:flex-start;background:#fff4dc;border-radius:16px;padding:16px}
+.sv-idea-icon{font-size:34px;line-height:1}
+.sv-idea-body h3{color:var(--red);margin-bottom:4px}
+.sv-idea-body p{font-size:14px}
+.panel .row.between>.tabs{margin:0}
+.sv-home{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,#9b2d40,#c2493f);color:#fff4dc;box-shadow:var(--shadow)}
+.sv-home b{font:700 20px var(--serif);display:block}
+.sv-home p{color:#ffe6c4;font-size:13px}
+.sv-home-icon{font-size:34px;flex:none}
+.sv-home-go{margin-left:auto;font-size:22px;flex:none}
+.sv-home div{flex:1}
+/* "Thêm" menu */
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.more-item{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:14px 6px;border:1px solid var(--line);border-radius:16px;background:#fffaf1;min-height:92px}
+.more-item span{font-size:26px;line-height:1.1}
+.more-item b{font-size:12.5px;line-height:1.3;color:var(--dark)}
+.more-item.active{background:#f6e4df;border-color:#e6bcb3}
+.more-item.active b{color:var(--red)}
+.mobile-brand span{display:flex;flex-direction:column;line-height:1.05}
+.mobile-brand small{font:700 10px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:1.4px;color:var(--gold);text-transform:uppercase;margin-top:3px}
+.bottom-nav button{min-width:52px;flex:1;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center;color:#817364;font-size:10px;font-weight:650;padding:5px 0;min-height:47px;background:none;border:0}
+.bottom-nav button .nav-icon{font-size:22px;line-height:1.1}
+.bottom-nav button.active{color:var(--red)}
+.bottom-nav a.active .nav-icon,.bottom-nav button.active .nav-icon{transform:translateY(-1px)}
+.bottom-nav a.active::after,.bottom-nav button.active::after{content:"";width:18px;height:3px;border-radius:3px;background:var(--red);margin-top:1px}
+@media(max-width:760px){
+  .sv-summary{gap:8px;padding:14px}
+  .sv-stat b{font-size:21px}
+  .sv-stat span{font-size:11.5px}
+  .sv-home{margin-top:12px}
+  .panel .row.between>.tabs{width:100%;margin-top:4px}
+  dialog{padding:18px;border-radius:20px}
+  html{-webkit-text-size-adjust:100%}
+  .field input,.field select,.field textarea,input.text{font-size:16px}
+}
+@media(max-width:380px){.more-grid{grid-template-columns:repeat(2,1fr)}.sv-form-row{grid-template-columns:1fr}}
+@media(display-mode:standalone){.topbar{padding-top:max(8px,env(safe-area-inset-top))}}
+h1,h2,h3,.sv-stat b,.time-unit strong,.date-box,.envelope b,.lucky-count,.result h2{font-variant-numeric:lining-nums}

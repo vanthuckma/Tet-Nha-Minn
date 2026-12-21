@@ -70,7 +70,7 @@ async function installApp(){
         const event=installPrompt;installPrompt=null;
         await event.prompt();refreshPwaUI();return;
     }
-    modal('Cài Tết Nhà Mình',`<p><b>iPhone/iPad:</b> Safari → Chia sẻ → Thêm vào màn hình chính → Thêm.</p><p><b>Android:</b> Chrome → menu ⋮ → Cài đặt ứng dụng hoặc Thêm vào màn hình chính.</p><p>Sau khi cài, mở từ biểu tượng và vào Cài đặt → Kiểm tra offline.</p>`);
+    modal('Cài Tết Nhà Minn',`<p><b>iPhone/iPad:</b> Safari → Chia sẻ → Thêm vào màn hình chính → Thêm.</p><p><b>Android:</b> Chrome → menu ⋮ → Cài đặt ứng dụng hoặc Thêm vào màn hình chính.</p><p>Sau khi cài, mở từ biểu tượng và vào Cài đặt → Kiểm tra offline.</p>`);
 }
 function applyAppUpdate(){
     if(!updateWorker)return toast('Chưa có bản cập nhật đang chờ.');

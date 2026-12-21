@@ -59,7 +59,7 @@ function drawCard(canvas, image, data, theme) {
     g.drawImage(image,0,0,1080,1350);
     g.textAlign='center';
     g.textBaseline='top';
-    const serif='"Georgia", "Times New Roman", serif';
+    const serif='"Playfair Display", Georgia, "Times New Roman", serif';
     const sans='-apple-system, BlinkMacSystemFont, Arial, sans-serif';
     function block(text, y, width, height, max, min, family, weight, color, spacing=1.28) {
         if (!text.trim()) return 0;
@@ -101,6 +101,8 @@ async function updateCardPreview() {
     const theme=cardThemes[data.theme]||cardThemes.gold;
     try {
         const img=await getCardImage(theme.src);
+        // Vietnamese headings need the bundled serif before drawing to canvas.
+        try{if(document.fonts?.load)await Promise.race([Promise.all([document.fonts.load('bold 60px "Playfair Display"','Tết Mừng Xuân'),document.fonts.load('italic 30px "Playfair Display"','Thương gửi')]),new Promise(r=>setTimeout(r,1500))])}catch{}
         if(version!==cardRenderVersion||!canvas.isConnected)return;
         drawCard(canvas,img,data,theme);
         await new Promise(resolve=>setTimeout(resolve,120));
@@ -108,7 +110,7 @@ async function updateCardPreview() {
         const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
         if(version!==cardRenderVersion||!canvas.isConnected)return;
         if(!blob)throw Error('Không tạo được PNG.');
-        preparedCard=new File([blob],'Thiep-Tet-Dinh-Mui-2027.png',{type:'image/png'});
+        preparedCard=new File([blob],'Thiep-Tet-Nha-Minn-2027.png',{type:'image/png'});
         setCardReady('Thiệp đã sẵn sàng để gửi!',true);
     }catch(e){
         if(version!==cardRenderVersion)return;
