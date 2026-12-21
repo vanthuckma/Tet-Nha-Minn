@@ -1,0 +1,36 @@
+# Kiểm tra trước phát hành — Tết Nhà Mình 2027 v1.3.0
+Ngày kiểm tra: 21/12/2026 (Nhật Bản)
+
+| Phạm vi | Kết quả |
+|---|---|
+| Cấu trúc, cú pháp JS và đường dẫn tương đối | Kiểm tra tự động đạt |
+| Tài nguyên PWA | Danh mục 25 tài nguyên, kiểm tra thực tế Chrome báo 25/25 |
+| Chuyển từ phiên bản 1.2 sang 1.3 | Tải lại thành công, dữ liệu lì xì cũ giữ nguyên |
+| Lucky Lì Xì | Mở thực tế trên Chrome, bao đã mở bị khóa; test số quà, tổng tiền, xáo trộn, dữ liệu khôi phục đạt |
+| Thiệp | 4 mẫu được tải, ảnh canvas hiện đúng, 10 lời chúc/nhóm, trạng thái sẵn sàng xuất ảnh |
+| MP4 | Nhập video mẫu H.264/AAC 320×240, 2 giây; trình phát đọc metadata và hình, không báo lỗi; file còn sau reload |
+| Trang khác | Chuyển đến các màn hình chính, Cây lộc, trò chơi, văn hóa, Bé đón Tết, gia đình, lịch, cài đặt |
+| Dữ liệu | Test tự động dữ liệu lỗi, state/backup, giới hạn media và lưu draft đạt |
+| Lịch Tết | Đối chiếu ngày Mùng 1 06/02/2027, 23 tháng Chạp 30/01/2027, Giao thừa 05/02/2027 |
+| Thiết bị iPhone/Android thật | Chưa thử trực tiếp; cần thực hiện checklist bên dưới |
+
+Nguồn đối chiếu lịch: https://thuvienphapluat.vn/phap-luat/ho-tro-phap-luat/lich-tet-duong-lich-am-lich-nam-2027-roi-vao-ngay-nao-mung-1-tet-am-lich-2027-vao-ngay-bao-nhieu-305401.html
+
+## Kiểm tra trên điện thoại sau khi deploy
+- Mở link HTTPS bằng Safari iPhone; Cài đặt → Kiểm tra offline (25/25).
+- Chia sẻ Safari → Thêm vào màn hình chính; mở từ icon, xác nhận 25/25 rồi bật chế độ máy bay, tắt Wi-Fi; mở lại app. Thử lì xì, thiệp và video đã lưu.
+- Chuẩn bị 5 bao tiền, quà, lời chúc; mở đúng 5 bao, kiểm tra tổng, tải lại, chắc chắn bao đã mở không mở lại được.
+- Thêm MP4 H.264/AAC từ ứng dụng Tệp, đợi báo “Đã lưu”, mở trình phát và thử sau tải lại.
+- Tạo thiệp, thử share sheet Messenger hoặc tải ảnh rồi đính kèm; Messenger cần Internet.
+- Sao lưu JSON trước khi cập nhật hay chuyển tên repo. Nhạc/video không nằm trong JSON; giữ bản gốc.
+- Android Chrome: thực hiện các bước tương tự, dùng menu Cài đặt ứng dụng.
+
+## Giới hạn
+Dữ liệu được lưu trên một trình duyệt/thiết bị; không đồng bộ giữa máy hoặc tên miền. App không phải hệ thống quay thưởng có kiểm toán; người có DevTools có thể xem dữ liệu. Không kho nhạc/video thương mại có sẵn. Dung lượng IndexedDB phụ thuộc thiết bị, hệ điều hành có thể tự giải phóng dữ liệu. Nếu không thể lưu IndexedDB, tệp chỉ có trong phiên và được ghi rõ. Khả năng giải mã codec và menu chia sẻ phụ thuộc thiết bị. Không cam kết mọi trình duyệt hay mọi dạng MP4 đều phát được. Chưa kiểm thử chế độ máy bay trên thiết bị thật, chưa đóng gói App Store.
+
+## v1.4 — Xuân sum vầy
+- Chỉ nâng chất lượng nội dung và trải nghiệm trên cấu trúc v1.3, không thêm mục điều hướng.
+- 128 lời chúc / 9 đối tượng, 60 lời chúc Lucky Lì Xì, 42 lộc xuân, 24 phong tục, 12 món ăn, 22 thẻ, 11 truyện, 11 thơ, 42 câu đố, 9 mốc thời gian. Mỗi lượt đố 10 câu; đáp án được xáo cùng chỉ số đúng. Sáu tranh gốc AI được ghép theo nội dung phù hợp.
+- Kiểm thử Node: 6/6 bộ đạt, gồm tính duy nhất, giới hạn nội dung, câu đố và ánh xạ đáp án, danh sách tài nguyên, hồi quy dữ liệu, phần thưởng, thiệp và media.
+- Kiểm thử trình duyệt Chrome: cập nhật từ v1.3 → v1.4, thông báo 31/31 tài nguyên offline; xem tranh mục phong tục, chơi câu đố và kiểm tra điểm/giải thích, chọn nhóm Xa quê và mẫu thứ 8 của thiệp, xem canvas và trạng thái sẵn sàng xuất.
+- Giới hạn: chưa chạy trên iPhone/Android vật lý hoặc test chế độ máy bay; chưa có người biên tập chuyên nghiệp xác nhận toàn bộ ngôn ngữ và phong tục. Giọng đọc tùy thiết bị. Nội dung món ăn là giới thiệu, không phải công thức đã thử nghiệm. Không kèm nhạc/video có bản quyền.

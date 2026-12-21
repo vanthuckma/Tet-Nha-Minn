@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),R=require('../release.js');
+const html=fs.readFileSync('index.html','utf8');
+const localRefs=[...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map(x=>x[1]);
+for(const ref of localRefs)assert(R.FILES.includes(ref),'Uncached reference: '+ref);
+assert.equal(new Set(R.FILES).size,R.FILES.length);
+for(const f of R.FILES)assert(fs.existsSync(''+f),f);
+assert.notEqual(R.cacheName('https://example.github.io/a/'),R.cacheName('https://example.github.io/b/'));
+const sw=fs.readFileSync('sw.js','utf8');assert(sw.includes("importScripts('./release.js')"));
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));assert.equal(manifest.scope,'./');assert.equal(manifest.display,'standalone');
+console.log('Release: '+R.VERSION+' '+R.FILES.length+' offline resources, relative paths and isolated caches PASS');
