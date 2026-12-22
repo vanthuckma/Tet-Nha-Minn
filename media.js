@@ -86,18 +86,22 @@ function startQueue(source,item){
     mediaQueue={source,ids,index:ids.indexOf(item.id)};
     playQueueAt(mediaQueue.index,true);
 }
-function playQueueAt(i,scroll=false){
+// "Chỉ nghe": phát video bằng trình phát âm thanh để nghe tiếp khi ẩn app/khóa màn hình (iPhone dừng thẻ video khi ẩn).
+const LISTEN_KEY='tet-nha-minn-listen';
+function listenOnly(){try{return localStorage.getItem(LISTEN_KEY)==='1'}catch{return false}}
+function playQueueAt(i,scroll=false,startAt=0){
     const item=queueItem(i);
     if(!item||route!=='music')return;
     mediaQueue.index=i;
     const player=document.querySelector('#media-player');if(!player)return;
-    const tag=item.kind==='video'?'VIDEO':'AUDIO';
+    const asAudio=item.kind!=='video'||listenOnly();
+    const tag=asAudio?'AUDIO':'VIDEO';
     let element=player.querySelector('video,audio');
     // Giữ nguyên thẻ phát khi cùng loại để iPhone cho phép tự phát bài kế tiếp.
     if(!element||element.tagName!==tag){
         stopMediaPlayer();
-        player.innerHTML=`<strong class="media-playing-title"></strong>`+(item.kind==='video'?'<video controls playsinline preload="metadata" class="media-video"></video>':'<audio controls preload="metadata" class="audio"></audio>')+
-            `<div class="media-queue-bar"><button class="btn outline small" data-action="media-prev" aria-label="Bài trước">⏮</button><span class="media-queue-pos"></span><button class="btn outline small" data-action="media-next" aria-label="Bài kế tiếp">⏭</button><button class="btn secondary small media-mode" data-action="media-mode"></button></div><p class="muted media-next-up"></p>`;
+        player.innerHTML=`<strong class="media-playing-title"></strong>`+(asAudio?'<div class="media-listen-art" aria-hidden="true"><img src="./assets/icon-512.png" alt=""><span>🎧</span></div><audio controls preload="metadata" class="audio"></audio>':'<video controls playsinline preload="metadata" class="media-video"></video>')+
+            `<div class="media-queue-bar"><button class="btn outline small" data-action="media-prev" aria-label="Bài trước">⏮</button><span class="media-queue-pos"></span><button class="btn outline small" data-action="media-next" aria-label="Bài kế tiếp">⏭</button><button class="btn secondary small media-mode" data-action="media-mode"></button><button class="btn outline small media-listen" data-action="media-listen"></button></div><p class="muted media-next-up"></p>`;
         element=player.querySelector('video,audio');
         element.addEventListener('ended',mediaEnded);
         element.addEventListener('error',()=>{if(!element.getAttribute('src'))return;toast(mediaQueue.source==='folder'&&navigator.onLine===false?'Cần mạng để xem video này, hoặc bấm “Lưu máy” khi có mạng.':'Không phát được tệp. Video MP4 H.264/AAC thường tương thích tốt.')});
@@ -110,8 +114,10 @@ function playQueueAt(i,scroll=false){
     let src=item.url;
     if(item.blob){mediaURL=URL.createObjectURL(item.blob);src=mediaURL}
     element.src=src;
+    if(startAt>0)element.addEventListener('loadedmetadata',()=>{try{element.currentTime=Math.min(startAt,element.duration||startAt)}catch{}},{once:true});
     player.querySelector('.media-playing-title').textContent=item.name;
     refreshQueueBar();
+    mediaSessionUpdate(item);
     const p=element.play?.();
     const token=mediaToken;p?.catch?.(e=>{if(e?.name==='AbortError'||token!==mediaToken)return;const n=player.querySelector('.media-next-up');if(n)n.textContent='Bấm ▶ trên trình phát để bắt đầu.'});
     if(scroll)document.querySelector('#media-player-panel')?.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -123,10 +129,39 @@ function refreshQueueBar(){
     const pos=player.querySelector('.media-queue-pos');if(pos)pos.textContent=len?(mediaQueue.index+1)+'/'+len:'';
     const btn=player.querySelector('.media-mode');if(btn){btn.textContent=playModeLabel[mode];btn.setAttribute('aria-label','Chế độ phát: '+playModeLabel[mode]+'. Bấm để đổi.')}
     player.querySelectorAll('[data-action="media-prev"],[data-action="media-next"]').forEach(b=>b.disabled=len<2);
+    const cur=queueItem(mediaQueue.index),lb=player.querySelector('.media-listen');
+    if(lb){lb.hidden=!cur||cur.kind!=='video';lb.textContent=listenOnly()?'🎬 Xem hình':'🎧 Chỉ nghe';lb.setAttribute('aria-label',listenOnly()?'Chuyển về xem video':'Chỉ nghe âm thanh, nghe tiếp khi tắt màn hình')}
     const n=player.querySelector('.media-next-up');
     if(n){const j=MediaCore.nextIndex(len,mediaQueue.index,mode,1,true);const next=j>=0?queueItem(j):null;
         n.textContent=mode==='one'?'Bài này sẽ được phát lại khi kết thúc.':next&&len>1?'Tiếp theo: '+next.name:mode==='once'?'Đây là bài cuối, phát xong sẽ dừng.':'Phát xong sẽ phát lại bài này.'}
 }
+// Điều khiển trên màn hình khóa / trung tâm điều khiển (iPhone, Android).
+function mediaSessionUpdate(item){
+    const ms=navigator.mediaSession;if(!ms||!item)return;
+    try{
+        ms.metadata=new MediaMetadata({title:item.name,artist:'Tết Nhà Minn',album:'Nhạc & video xuân',
+            artwork:[{src:new URL('./assets/icon-192.png',location.href).href,sizes:'192x192',type:'image/png'},{src:new URL('./assets/icon-512.png',location.href).href,sizes:'512x512',type:'image/png'}]});
+        const el=()=>document.querySelector('#media-player video,#media-player audio');
+        const set=(a,f)=>{try{ms.setActionHandler(a,f)}catch{}};
+        set('play',()=>el()?.play?.().catch(()=>{}));
+        set('pause',()=>el()?.pause());
+        set('previoustrack',()=>{const len=mediaQueue.ids.length;if(len>1)playQueueAt(MediaCore.nextIndex(len,mediaQueue.index,'all',-1))});
+        set('nexttrack',()=>{const len=mediaQueue.ids.length;if(len>1)playQueueAt(MediaCore.nextIndex(len,mediaQueue.index,'all',1))});
+        set('seekto',d=>{const e=el();if(e&&Number.isFinite(d.seekTime))e.currentTime=d.seekTime});
+        set('seekbackward',d=>{const e=el();if(e)e.currentTime=Math.max(0,e.currentTime-(d.seekOffset||10))});
+        set('seekforward',d=>{const e=el();if(e)e.currentTime=e.currentTime+(d.seekOffset||10)});
+    }catch{}
+}
+// Ẩn app khi đang xem video: thử chuyển sang chỉ nghe để âm thanh không bị ngắt (máy không cho thì video tạm dừng như cũ).
+document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState!=='hidden'||route!=='music'||listenOnly()||!matchMedia('(pointer:coarse)').matches)return;
+    const v=document.querySelector('#media-player video');
+    if(!v||v.paused||v.ended)return;
+    const t=v.currentTime;
+    try{localStorage.setItem(LISTEN_KEY,'1')}catch{}
+    playQueueAt(mediaQueue.index,false,t);
+    setTimeout(()=>toast('Đang phát ở chế độ Chỉ nghe. Bấm “🎬 Xem hình” để xem lại video.'),300);
+});
 function mediaEnded(){
     const mode=mediaPlayMode(),len=mediaQueue.ids.length;
     const j=MediaCore.nextIndex(len,mediaQueue.index,mode,1,true);
@@ -202,6 +237,15 @@ async function mediaAction(action,element){
         case 'media-next':case 'media-prev':{
             const len=mediaQueue.ids.length;if(len<2)return;
             playQueueAt(MediaCore.nextIndex(len,mediaQueue.index,'all',action==='media-prev'?-1:1));break;
+        }
+        case 'media-listen':{
+            const now=!listenOnly();
+            try{localStorage.setItem(LISTEN_KEY,now?'1':'0')}catch{}
+            const el=document.querySelector('#media-player video,#media-player audio');
+            const t=el?el.currentTime:0;
+            if(mediaQueue.index>=0)playQueueAt(mediaQueue.index,false,t);
+            toast(now?'🎧 Chỉ nghe: khóa màn hình hoặc ẩn app vẫn nghe tiếp.':'🎬 Đã chuyển về xem video.');
+            break;
         }
         case 'media-mode':{
             const mode=MediaCore.nextMode(mediaPlayMode());

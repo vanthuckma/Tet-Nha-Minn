@@ -1,4 +1,7 @@
 # Nhật ký phiên bản
+## 1.0.3 — 22/12/2026
+- Nhạc & video xuân: nút “🎧 Chỉ nghe” phát video dưới dạng âm thanh để nghe tiếp khi ẩn app hoặc khóa màn hình, vẫn tự chuyển bài; “🎬 Xem hình” để quay lại xem video đúng chỗ đang nghe. Trên điện thoại, ẩn app khi đang xem video thì app thử tự chuyển sang Chỉ nghe.
+- Điều khiển phát/dừng, bài trước/kế tiếp và tua trên màn hình khóa (Media Session).
 ## 1.0.2 — 22/12/2026
 - Nhạc & video xuân: phát xong một video tự chuyển sang video kế tiếp; nút ⏮ ⏭ và chế độ phát “Lặp cả danh sách” (mặc định, hết danh sách quay lại đầu), “Lặp bài này”, “Phát hết rồi dừng”. Dòng đang phát được tô sáng.
 - update.bat: tự đặt tên người commit cho Git nếu máy chưa cài; commit lỗi thì trả lại số phiên bản.
