@@ -50,6 +50,11 @@ if ($Mode -eq 'check') {
 
 # 3. Có thay đổi không?
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail "Chưa cài Git (https://git-scm.com)." }
+# Git cần tên/email người commit. Máy chưa cài thì đặt riêng cho thư mục app này (không ảnh hưởng dự án khác).
+if (-not (git config user.name)) { git config user.name 'vanthuckma' | Out-Null }
+if (-not (git config user.email)) { git config user.email 'vanthuckma@users.noreply.github.com' | Out-Null }
+# Lần chạy trước bị dừng giữa chừng (rebase/merge còn dở) thì báo rõ thay vì commit lỗi.
+if ((Test-Path '.git/rebase-merge') -or (Test-Path '.git/rebase-apply') -or (Test-Path '.git/MERGE_HEAD')) { Fail "Git đang dở một lần lấy bản mới trước đó. Chạy 'git rebase --abort' (hoặc nhờ Claude) rồi chạy lại update.bat." }
 $changes = git status --porcelain
 if (-not $changes) { Say "Không có gì mới để cập nhật. App trên GitHub đã là bản mới nhất." 'Green'; exit 0 }
 Say "Các thay đổi:" 'Cyan'
@@ -79,6 +84,7 @@ if (-not $note) {
 }
 $logPath = Join-Path $Root 'CHANGELOG.md'
 $log = [IO.File]::ReadAllText($logPath)
+$logBefore = $log
 $entry = "## $new — $((Get-Date).ToString('dd/MM/yyyy'))`n- $note`n"
 $log = $log -replace '^# Nhật ký phiên bản\r?\n', ("# Nhật ký phiên bản`n" + $entry)
 [IO.File]::WriteAllText($logPath, $log, $Utf8)
@@ -86,7 +92,13 @@ $log = $log -replace '^# Nhật ký phiên bản\r?\n', ("# Nhật ký phiên b�
 # 6. Commit và đẩy lên GitHub
 git add -A
 git commit -q -m "v${new}: $note"
-if ($LASTEXITCODE -ne 0) { Fail "Commit không thành công." }
+if ($LASTEXITCODE -ne 0) {
+    # Trả lại phiên bản và nhật ký để lần chạy sau không bị nhảy số.
+    [IO.File]::WriteAllText($releasePath, $release, $Utf8)
+    [IO.File]::WriteAllText($logPath, $logBefore, $Utf8)
+    git reset -q
+    Fail "Commit không thành công (xem dòng lỗi của Git ở trên). Đã trả phiên bản về $old."
+}
 git pull --rebase -q origin main
 if ($LASTEXITCODE -ne 0) { Fail "Không lấy được bản mới từ GitHub (có thể bị trùng sửa). Mở Git để xử lý rồi chạy lại." }
 $ok = $false

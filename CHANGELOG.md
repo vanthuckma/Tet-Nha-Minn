@@ -1,4 +1,6 @@
 # Nhật ký phiên bản
+## 1.0.1 — 22/12/2026
+- Cập nhật 5 tệp trong thư mục videos.
 ## 1.0.0 — Bản chính thức đầu tiên (22/12/2026)
 Bắt đầu đánh số lại từ 1.0.0 để cả nhà chính thức sử dụng. Máy đang cài bản 2.x tự cập nhật lên 1.0.0 như bình thường, giữ nguyên dữ liệu, lịch sử lì xì và ảnh trong album. Các lần chạy update.bat sau đó tăng tiếp 1.0.1, 1.0.2…
 
