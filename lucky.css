@@ -53,3 +53,58 @@
 /* Compact the header so envelope selection starts nearer the top. */
 @media(min-width:761px){.lucky-hero{min-height:242px}.lucky-hero-content{padding:19px 28px}.lucky-hero h1{font-size:clamp(2.15rem,4.5vw,3.35rem);margin:.24em 0 .18em}.lucky-hero p{margin:7px 0 12px}}
 @media(max-width:760px){.lucky-hero{min-height:196px;margin-bottom:14px}.lucky-hero-content{padding:14px 13px}.lucky-hero h1{font-size:2.25rem;margin:.23em 0 .14em}.lucky-hero p{margin:5px 0 10px}.lucky-playing{margin-bottom:12px}.lucky-player{margin:6px auto 12px}}
+.lucky-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0;font-size:13px;color:#775344}.lucky-big-envelope{cursor:pointer}.lucky-envelope-art.art-3,.lucky-envelope-art.art-7{background:linear-gradient(145deg,#e18d9c,#a73b57)}.lucky-envelope-art.art-4,.lucky-envelope-art.art-8{background:linear-gradient(145deg,#b74d38,#7f2428)}.lucky-envelope-art.art-5,.lucky-envelope-art.art-9{background:linear-gradient(145deg,#b38c4a,#805327)}.lucky-envelope-art.art-6,.lucky-envelope-art.art-10{background:linear-gradient(145deg,#528d80,#28564f)}.lucky-envelope-art.art-11{background:linear-gradient(145deg,#ca6650,#9b2437)}.lucky-envelope-art .envelope-word{font-size:clamp(15px,2.5vw,24px)}
+.lucky-big-envelope{position:relative;touch-action:none;margin-top:45px;isolation:isolate}.lucky-big-envelope .lucky-envelope-art{position:relative;z-index:2}.lucky-paper{position:absolute;left:8%;width:84%;top:10%;height:70%;padding:18px 4px;background:linear-gradient(135deg,#fff8dc,#f1dba1);border:2px solid #cba05c;border-radius:8px;color:#8e3030;font-weight:800;box-shadow:0 4px 14px #542a2833;z-index:3;animation:paper-rise 1.15s ease both}.lucky-reveal-stage.opening .lucky-big-envelope{animation:none}.lucky-reveal-stage.opening .envelope-flap{animation:flap-open .45s ease both}.lucky-reveal-stage.opening .envelope-seal{opacity:0;transition:opacity .25s}@keyframes paper-rise{0%,30%{transform:translateY(25%) scale(.85);opacity:0}45%{opacity:1}100%{transform:translateY(-55%) rotate(-3deg);opacity:1}}@media(prefers-reduced-motion:reduce){.lucky-paper{animation:none}}
+
+/* Realistic layered envelope. The prize card sits behind the front pocket. */
+.packet-stage{
+ --paper-light:#d24443;--paper-dark:#a21c31;--paper-edge:#7d1428;--pull:0px;
+ display:block;position:relative;isolation:isolate;perspective:700px;
+ width:clamp(150px,43vw,190px);height:auto;aspect-ratio:3/4.2;
+ margin:78px auto 12px;padding:0;border:0;border-radius:12px;
+ background:none;overflow:visible;cursor:pointer;touch-action:none;
+ user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.packet-stage:focus-visible{outline:3px solid #bd8535;outline-offset:8px}
+.packet-stage:disabled{opacity:1;cursor:default}
+.packet-stage.art-1,.packet-stage.art-5,.packet-stage.art-9{--paper-light:#d5a354;--paper-dark:#a96826;--paper-edge:#84531e}
+.packet-stage.art-2,.packet-stage.art-6,.packet-stage.art-10{--paper-light:#579879;--paper-dark:#25634c;--paper-edge:#184b39}
+.packet-stage.art-3,.packet-stage.art-7{--paper-light:#e48a99;--paper-dark:#a83b59;--paper-edge:#802e46}
+.packet-stage.art-4,.packet-stage.art-8,.packet-stage.art-11{--paper-light:#dc6d50;--paper-dark:#a23d2a;--paper-edge:#79311f}
+.packet-stage>span{position:absolute;display:block;pointer-events:none}
+.packet-back{inset:0;border-radius:12px;background:var(--paper-edge);box-shadow:0 16px 24px #63292e40,0 2px 3px #6c31293b;z-index:0}
+.packet-inner{inset:3px 3px 10px;background:linear-gradient(135deg,var(--paper-edge),var(--paper-dark));border-radius:9px;z-index:1}
+.packet-paper{
+ z-index:2;left:8%;width:84%;height:64%;top:20%;padding:14px 5px;
+ background:linear-gradient(135deg,#fff9e4,#fce9b5);border:2px solid #d2a552;border-radius:8px;
+ color:#8c302c;text-align:center;box-shadow:0 3px 9px #42181435;
+ transform:translateY(15%);visibility:hidden;
+}
+.packet-paper small{display:block;font-size:10px;line-height:1.4;font-weight:700;letter-spacing:.06em}
+.packet-value{display:block;margin:8px 0 4px;font-size:clamp(17px,5vw,24px);line-height:1.12;overflow-wrap:anywhere}
+.packet-front{z-index:3;inset:0;border-radius:10px;clip-path:polygon(0 0,50% 23%,100% 0,100% 100%,0 100%);background:
+ linear-gradient(32deg,transparent 49.6%,#ffe0a72c 50%,transparent 50.5%),
+ linear-gradient(-32deg,transparent 49.6%,#ffe0a725 50%,transparent 50.5%),
+ linear-gradient(135deg,var(--paper-light),var(--paper-dark) 75%,var(--paper-edge));
+ border:1px solid #e8b775;box-shadow:inset 0 0 18px #571a2422}
+.packet-front::before{content:'';position:absolute;inset:33% 9% 7%;border:1px solid #ffe5a890;border-radius:6px}
+.packet-title,.packet-year{position:absolute;left:8%;right:8%;color:#ffe2a0;text-shadow:0 2px 2px #6f361e55}
+.packet-title{top:48%;font:700 clamp(1.65rem,5vw,2.2rem)/1.13 var(--serif)}
+.packet-year{bottom:16%;font-size:12px;font-weight:bold;letter-spacing:.18em}
+.packet-flap{z-index:4;top:0;left:0;width:100%;height:32%;border-radius:10px 10px 0 0;
+ background:linear-gradient(155deg,var(--paper-light),var(--paper-dark));clip-path:polygon(0 0,100% 0,100% 32%,50% 100%,0 32%);
+ transform-origin:50% 0;transform:translateY(calc(-.25 * var(--pull)));}
+.packet-seal{z-index:5;top:23%;left:50%;width:43px;height:43px;display:grid!important;place-items:center;
+ transform:translate(-50%,calc(-1 * var(--pull)));border-radius:50%;background:radial-gradient(circle at 35% 22%,#ffedaa,#db9a33 70%);
+ color:#87362b;font-size:27px;border:2px solid #f9da86;box-shadow:0 3px 5px #42181666}
+.opening .packet-flap{animation:packet-flap-opening .65s .15s ease-in-out both}
+.opening .packet-seal{animation:packet-unseal .45s ease-in both}
+.opening .packet-paper{visibility:visible;animation:packet-pull 1.6s .3s cubic-bezier(.2,.7,.3,1) both}
+@keyframes packet-unseal{0%{transform:translate(-50%,0)}75%{transform:translate(-83%,-24px) rotate(-24deg);opacity:1}100%{transform:translate(-95%,-44px) rotate(-40deg);opacity:0}}
+@keyframes packet-flap-opening{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(178deg);z-index:1}}
+@keyframes packet-pull{0%,20%{transform:translateY(15%)}100%{transform:translateY(-70%)}}
+@media(max-height:650px){.packet-stage{width:142px;margin-top:60px}}
+@media(prefers-reduced-motion:reduce){
+ .opening .packet-flap,.opening .packet-paper,.opening .packet-seal{animation:none}
+ .opening .packet-flap{transform:rotateX(178deg);z-index:1}.opening .packet-paper{transform:translateY(-70%)}.opening .packet-seal{opacity:0}
+}

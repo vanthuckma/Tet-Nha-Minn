@@ -9,7 +9,7 @@ Không backend, không tài khoản, không quảng cáo. Mọi dữ liệu nằ
 ## Tính năng
 | Mục | Nội dung |
 |---|---|
-| 🧧 Lì xì đầu năm | Chuẩn bị bao (tiền, quà, lời chúc, 1–36 bao), xáo và mở từng bao không hoàn lại, ghi người nhận, lịch sử và tải CSV. Chỉ để vui trong gia đình, không thanh toán hay chuyển tiền. |
+| 🧧 Lì xì đầu năm | Chuẩn bị bao (tiền, quà, lời chúc, tối đa 50 bao/lượt), xáo, vuốt lên để bóc niêm phong và rút phiếu lộc, ghi người nhận, đánh dấu đã trao quà, lịch sử 2.000 kết quả và tải CSV. Chỉ để vui trong gia đình, không thanh toán hay chuyển tiền. |
 | 💌 Thiệp & lời chúc | 8 mẫu thiệp (4 tranh Dê Bông + Đêm giao thừa, Mừng thọ, Sen hồng, Phú Sĩ mai vàng), 144 lời chúc theo 10 nhóm (có Việt–Nhật, Xa quê, Mừng thọ), xuất ảnh PNG 1080×1350, chia sẻ qua Messenger/Zalo/LINE bằng menu chia sẻ của máy. |
 | 🏮 **Xuân Sum Vầy** (mới) | Danh sách người thân: quan hệ, năm sinh → con giáp, tuổi mụ 2027, đánh dấu “Năm tuổi”. Tích đã chúc Tết / đã lì xì / đã hỏi thăm. Một chạm để tạo thiệp đúng đối tượng hoặc mở lì xì cho người đó. 16 gợi ý hoạt động sum vầy (có gợi ý cho gia đình ở Nhật). |
 | 🍑 **Mừng thọ** (mới) | Lễ mừng thọ Cha 70 tuổi (đổi được người và mốc tuổi): đếm ngày, việc chuẩn bị, sổ lời chúc con cháu, hành trình cuộc đời, chương trình buổi lễ, tạo thiệp mừng thọ một chạm. |
@@ -32,7 +32,7 @@ Trên điện thoại: thanh dưới có **Trang chủ · Lì xì · Thiệp · 
 ## Cài lên điện thoại
 - **iPhone/iPad:** mở link bằng Safari → nút Chia sẻ → **Thêm vào Màn hình chính**.
 - **Android:** mở bằng Chrome → menu ⋮ → **Cài đặt ứng dụng** / Thêm vào màn hình chính.
-- Mở app một lần khi có mạng, vào Cài đặt → Kiểm tra offline, đợi báo “Đã sẵn sàng offline (44/44)”.
+- Mở app một lần khi có mạng, vào Cài đặt → Kiểm tra offline, đợi báo “Đã sẵn sàng offline (45/45)”.
 - Khi có bản mới, app hiện nút **Cập nhật**.
 
 ## Cập nhật app bằng update.bat
@@ -70,7 +70,7 @@ Tên tệp là tên hiển thị (`-` và `_` thành khoảng trắng). Mỗi t�
 | media-core.js, media.js, media.css | Nhạc & video |
 | state-core.js | Kiểm tra, chuẩn hóa dữ liệu, sao lưu |
 | release.js, sw.js, pwa.js | Phiên bản, danh sách tệp offline, cài đặt và cập nhật |
-| assets/ | Tranh minh họa, icon, font Playfair Display (OFL, có bộ chữ tiếng Việt) |
+| assets/ | Tranh minh họa, icon (icon-180/192/512, maskable, favicon tạo từ ảnh gốc 1024×1024), font Playfair Display (OFL, có bộ chữ tiếng Việt) |
 | update.bat, tools/update.ps1 | Cập nhật app lên GitHub |
 | videos/ | Video/nhạc đặt sẵn, danh sách videos.json do update.bat tạo |
 | tests/ | Kiểm thử chỉ cần Node: `node tests/run.cjs` |

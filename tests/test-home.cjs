@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const src=fs.readFileSync('app.js','utf8');
+const fragment=src.slice(src.indexOf('function home(){'),src.indexOf('\nfunction wishes(){'));
+const context={S:{name:''},esc:x=>x,countdown:()=>'',tile:()=>'',sumVayHomeCard:()=>'',thoHomeCard:()=>''};
+const html=vm.runInNewContext(fragment+'\nhome()',context);
+assert(html.includes('<div class="hero-brand">TẾT NHÀ MINN</div>'));
+assert(html.includes('<div class="eyebrow">Xuân Đinh Mùi 2027</div>'));
+assert(html.includes('<h1 class="hero-title"><span>Xuân sum vầy</span><span>Cả nhà về</span><span>Tết hạnh phúc</span></h1>'));
+assert(html.includes('Dù ở phương trời nào, Tết vẫn là đường về nhà.'));
+assert(html.includes('href="#lucky"'));
+assert.match(require('../release.js').VERSION,/^\d+\.\d+\.\d+$/);
+console.log('Home title, seasonal subtitle, slogan, Lucky link and release: PASS');

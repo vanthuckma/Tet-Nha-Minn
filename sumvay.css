@@ -58,3 +58,4 @@
 @media(max-width:380px){.more-grid{grid-template-columns:repeat(2,1fr)}.sv-form-row{grid-template-columns:1fr}}
 @media(display-mode:standalone){.topbar{padding-top:max(8px,env(safe-area-inset-top))}}
 h1,h2,h3,.sv-stat b,.time-unit strong,.date-box,.envelope b,.lucky-count,.result h2{font-variant-numeric:lining-nums}
+.brand img,.mobile-brand img{border-radius:22%;box-shadow:0 2px 6px #8a3a2a26}

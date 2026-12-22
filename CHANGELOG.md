@@ -1,4 +1,11 @@
 # Nhật ký phiên bản
+## 2.3.0 — Icon mới & Lucky như thật (gộp bản cập nhật 1.5.3)
+- **Icon mới** (bao lì xì đỏ, ngôi nhà đoàn viên, mai vàng, hoa đào) cho màn hình chính iPhone/Android, favicon, logo trên thanh tiêu đề; thêm icon maskable cho Android. Bỏ icon SVG cũ.
+- Gộp code cập nhật 1.5.x vào bản 2.x (giữ nguyên Sum vầy, Mừng thọ, 8 mẫu thiệp, thư mục videos, update.bat):
+  - Lucky Lì Xì như thật: bao nhiều lớp, vuốt lên để bóc niêm phong và rút phiếu lộc (hoặc chạm/nút), lưu kết quả trước khi hiện.
+  - Tối đa 50 bao mỗi lượt, bộ mặc định 50 bao (20×10.000, 15×20.000, 10×50.000, 5×100.000 ₫), phân trang bao; lịch sử đến 2.000 kết quả; không xóa lịch sử khi còn quà chưa trao.
+  - Trang chủ ba dòng “Xuân sum vầy / Cả nhà về / Tết hạnh phúc”, tranh tách khỏi chữ trên điện thoại.
+- Cache offline 45 tài nguyên; giữ khóa dữ liệu cũ.
 ## 2.2.0 — Mừng thọ & 8 mẫu thiệp
 - Mục mới **Mừng thọ** (mặc định “Mừng thọ Cha 70 tuổi”, đổi được tên gọi và mốc 60/70/75/80/85/90/100): thông tin buổi lễ, đếm ngày, 12 việc chuẩn bị, sổ lời chúc của con cháu (gợi ý lời chúc, đọc to, làm thiệp, sao chép, tải .txt), “Hành trình 70 năm” theo năm, gợi ý chương trình 8 bước và lưu ý phong tục. Ngày lễ hiện trong Lịch Tết; người thân tròn 60/70/80… tuổi mụ có nhãn Mừng thọ trong Sum vầy.
 - Thêm nhóm 16 lời chúc **Mừng thọ** (tổng 144 lời chúc, 10 nhóm).

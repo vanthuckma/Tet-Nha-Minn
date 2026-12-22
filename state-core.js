@@ -23,10 +23,10 @@
             out.luckyRound={id:text(r.id,200),number:r.number,deck:r.deck.map(p=>({type:p.type,value:p.value})),opened:[...r.opened],createdAt:text(r.createdAt,40)};
         }else out.luckyRound=null;
         out.luckySound=raw.luckySound===true;
-        out.history=array(raw.history,p=>historyOK(p,L),500).map(p=>({
+        out.history=array(raw.history,p=>historyOK(p,L),2000).map(p=>({
             type:p.type,value:p.value,id:text(p.id,250),roundId:text(p.roundId,200),
             round:Number.isSafeInteger(p.round)&&p.round>0?p.round:0,
-            number:Number.isInteger(p.number)&&p.number>=1&&p.number<=L.MAX?p.number:0,
+            number:Number.isInteger(p.number)&&p.number>=1&&p.number<=500?p.number:0,
             person:text(p.person,50),blessing:text(p.blessing,250),date:text(p.date,40),
             createdAt:text(p.createdAt,40),delivered:p.type==='wish'||p.delivered===true
         }));
@@ -44,7 +44,7 @@
     function validBackup(raw,L){
         return object(raw)&&L.validPool(raw.pool)&&Array.isArray(raw.tasks)&&raw.tasks.length<=60&&raw.tasks.every(taskOK)&&Array.isArray(raw.album)&&raw.album.length<=12&&raw.album.every(isPhoto)
         &&(raw.luckyRound==null||L.validRound(raw.luckyRound))
-        &&(raw.history===undefined||Array.isArray(raw.history)&&raw.history.length<=500&&raw.history.every(p=>historyOK(p,L)));
+        &&(raw.history===undefined||Array.isArray(raw.history)&&raw.history.length<=2000&&raw.history.every(p=>historyOK(p,L)));
     }
     function normalizeDraft(raw,defaults,wishes,themes){
         raw=object(raw)?raw:{};
