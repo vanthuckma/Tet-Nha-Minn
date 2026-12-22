@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 
 
 /* v1.5.2 — Trang chủ: hiển thị nguyên văn ba dòng thông điệp trên mọi kích thước. */
-.hero-brand{font-weight:800;font-size:14px;letter-spacing:.13em;color:#982e40;margin-bottom:4px}
+.hero-brand{font-weight:800;font-size:15px;letter-spacing:.04em;color:#982e40;margin-bottom:4px}
 .hero-title span{display:block}
 .hero .eyebrow{letter-spacing:.07em;text-transform:none;font-weight:600;font-size:14px;color:#79502e}
 .hero h1.hero-title{font-size:clamp(28px,3.8vw,52px);line-height:1.14;letter-spacing:-.025em;margin:12px 0 15px}

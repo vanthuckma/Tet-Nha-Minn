@@ -91,4 +91,6 @@ function initializePwa(){
         reg.update().catch(()=>{});
     }).catch(error=>{console.warn('PWA:',error);checkOffline()});
     window.addEventListener('online',()=>appRegistration?.update().catch(()=>{}));
+    // Phones resume the installed app instead of reloading it: check for a new release on return.
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')appRegistration?.update().catch(()=>{});});
 }

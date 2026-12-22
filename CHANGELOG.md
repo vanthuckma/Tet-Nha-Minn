@@ -1,4 +1,8 @@
 # Nhật ký phiên bản
+## 2.3.1 — Tên Tết Nhà Minn, tự kiểm tra cập nhật
+- Trang chủ ghi “Tết Nhà Minn”.
+- App đã cài tự kiểm tra bản mới mỗi khi mở lại từ nền; có bản mới thì hiện thanh “Cập nhật”, bấm là tải lại, giữ nguyên dữ liệu.
+
 ## 2.3.0 — Icon mới & Lucky như thật (gộp bản cập nhật 1.5.3)
 - **Icon mới** (bao lì xì đỏ, ngôi nhà đoàn viên, mai vàng, hoa đào) cho màn hình chính iPhone/Android, favicon, logo trên thanh tiêu đề; thêm icon maskable cho Android. Bỏ icon SVG cũ.
 - Gộp code cập nhật 1.5.x vào bản 2.x (giữ nguyên Sum vầy, Mừng thọ, 8 mẫu thiệp, thư mục videos, update.bat):
