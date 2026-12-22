@@ -1,4 +1,9 @@
 # Nhật ký phiên bản
+## 2.3.2 — Cập nhật chắc chắn trên iPhone
+- Mở app mà có bản mới thì tự chuyển sang bản mới ngay (giữ dữ liệu), không cần chờ thanh thông báo.
+- Hiện thông báo “Đã cập nhật lên v…” sau khi cập nhật.
+- Cài đặt có nút “Kiểm tra cập nhật” luôn hiện và ghi rõ phiên bản đang dùng.
+
 ## 2.3.1 — Tên Tết Nhà Minn, tự kiểm tra cập nhật
 - Trang chủ ghi “Tết Nhà Minn”.
 - App đã cài tự kiểm tra bản mới mỗi khi mở lại từ nền; có bản mới thì hiện thanh “Cập nhật”, bấm là tải lại, giữ nguyên dữ liệu.

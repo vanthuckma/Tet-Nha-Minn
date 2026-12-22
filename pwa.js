@@ -2,6 +2,7 @@
 'use strict';
 let installPrompt=null, appRegistration=null, updateRequested=false;
 let updateWorker=null, offlineChecking=false;
+const launchedAt=Date.now(), SEEN_KEY='tet-nha-minn-seen-version';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 window.addEventListener('appinstalled',()=>{installPrompt=null;refreshPwaUI()});
 function standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
@@ -14,7 +15,31 @@ function refreshPwaUI(){
     if(banner)banner.hidden=!updateWorker;
 }
 function registerUpdate(worker){
-    if(worker&&navigator.serviceWorker.controller){updateWorker=worker;refreshPwaUI();}
+    if(!worker||!navigator.serviceWorker.controller)return;
+    updateWorker=worker;refreshPwaUI();
+    // Found right after opening the app (nothing in progress yet): switch silently,
+    // so phones that never show the banner (iPhone resumes) still get the new release.
+    const busy=document.querySelector('dialog[open]')||document.activeElement?.matches?.('input,textarea,select');
+    if(Date.now()-launchedAt<15000&&!busy){updateRequested=true;worker.postMessage({type:'SKIP_WAITING'});}
+}
+function announceVersion(){
+    try{
+        const seen=localStorage.getItem(SEEN_KEY);
+        if(seen&&seen!==TetRelease.VERSION)setTimeout(()=>toast('Đã cập nhật Tết Nhà Minn lên v'+TetRelease.VERSION),600);
+        localStorage.setItem(SEEN_KEY,TetRelease.VERSION);
+    }catch{}
+}
+async function checkForUpdate(){
+    if(updateWorker)return applyAppUpdate();
+    const reg=appRegistration||await navigator.serviceWorker?.getRegistration();
+    if(!reg)return toast('Mở app khi có mạng để kiểm tra cập nhật.');
+    toast('Đang kiểm tra bản mới…');
+    try{await reg.update()}catch{return toast('Chưa kiểm tra được. Hãy thử lại khi có mạng.')}
+    const worker=reg.installing||reg.waiting;
+    if(!worker)return toast('Bạn đang dùng bản mới nhất v'+TetRelease.VERSION+'.');
+    if(worker.state!=='installed')await new Promise(r=>{const t=setTimeout(r,20000);worker.addEventListener('statechange',()=>{if(worker.state==='installed'||worker.state==='redundant'){clearTimeout(t);r()}})});
+    if(worker.state!=='installed')return toast('Đang tải bản mới, thử lại sau ít giây.');
+    updateWorker=worker;updateRequested=true;toast('Đang cập nhật…');worker.postMessage({type:'SKIP_WAITING'});
 }
 function watchRegistration(reg){
     appRegistration=reg;
@@ -79,6 +104,7 @@ function applyAppUpdate(){
     updateWorker.postMessage({type:'SKIP_WAITING'});
 }
 function initializePwa(){
+    announceVersion();
     if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{
         if(updateRequested){location.reload();return;}
