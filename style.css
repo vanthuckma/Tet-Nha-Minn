@@ -57,3 +57,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .hero .btn{font-size:13px;padding:10px 13px}
 }
 @media(max-width:360px){.hero-copy{max-width:72%}.hero h1.hero-title{font-size:26px}}
+/* v2.3.4 — Điện thoại: khung chào gọn đúng bằng tranh Lucky (tỉ lệ 3:2), bỏ dòng tên trùng. */
+@media(max-width:760px){
+  .hero{min-height:0;aspect-ratio:3/2;background-position:center;background-size:cover;align-items:center}
+  .hero:before{background:linear-gradient(90deg,#fff4dcf2 0%,#fff2d6d9 36%,#fff0ce66 54%,transparent 68%)}
+  .hero-copy{max-width:58%;padding:12px 4px 12px 15px}
+  .hero .eyebrow{font-size:11px}
+  .hero h1.hero-title{font-size:clamp(21px,6.4vw,30px);line-height:1.1;margin:4px 0 6px}
+  .hero p{font-size:11.5px;line-height:1.35;max-width:100%;margin-bottom:9px}
+  .hero .btn{font-size:12px;min-height:34px;padding:7px 11px;border-radius:10px}
+}
+@media(max-width:360px){.hero-copy{max-width:62%}.hero h1.hero-title{font-size:21px}.hero p{display:none}}

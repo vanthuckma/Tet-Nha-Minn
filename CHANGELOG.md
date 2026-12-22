@@ -1,4 +1,7 @@
 # Nhật ký phiên bản
+## 2.3.4 — Khung chào gọn bằng tranh Lucky
+- Trên điện thoại, khung chào thu nhỏ đúng bằng tranh Lucky (tỉ lệ 3:2), chữ nhỏ lại cho vừa; bỏ dòng “Tết Nhà Minn” trùng với thanh tiêu đề.
+
 ## 2.3.3 — Chữ nằm trên tranh Lucky
 - Trên điện thoại, ba dòng “Xuân sum vầy / Cả nhà về / Tết hạnh phúc” nằm ngay trên tranh Lucky như bản máy tính, không còn tách chữ và tranh.
 
