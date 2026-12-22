@@ -33,14 +33,14 @@ Trên điện thoại: thanh dưới có **Trang chủ · Lì xì · Thiệp · 
 ## Cài lên điện thoại
 - **iPhone/iPad:** mở link bằng Safari → nút Chia sẻ → **Thêm vào Màn hình chính**.
 - **Android:** mở bằng Chrome → menu ⋮ → **Cài đặt ứng dụng** / Thêm vào màn hình chính.
-- Mở app một lần khi có mạng, vào Cài đặt → Kiểm tra offline, đợi báo “Đã sẵn sàng offline (45/45)”.
+- Mở app một lần khi có mạng, vào Cài đặt → Kiểm tra offline, đợi báo “Đã sẵn sàng offline (48/48)”.
 - Khi có bản mới, app hiện nút **Cập nhật**.
 
 ## Cập nhật app bằng update.bat
 Nháy đúp **update.bat** trong thư mục app. Script sẽ:
 1. Quét thư mục `videos/` và tạo lại danh sách `videos/videos.json` (báo lỗi nếu có tệp > 100 MB).
 2. Nếu không có gì thay đổi thì dừng, báo “đã là bản mới nhất”.
-3. Tăng phiên bản trong `release.js` (mặc định 2.1.0 → 2.1.1), chạy kiểm thử; nếu kiểm thử lỗi thì trả lại phiên bản cũ và dừng.
+3. Tăng phiên bản trong `release.js` (ví dụ 1.0.0 → 1.0.1), chạy kiểm thử; nếu kiểm thử lỗi thì trả lại phiên bản cũ và dừng.
 4. Hỏi một dòng ghi chú, ghi vào CHANGELOG.md, commit và đẩy lên GitHub. Điện thoại sẽ thấy nút **Cập nhật** sau 1–2 phút.
 
 Tùy chọn (chạy trong PowerShell/Command Prompt tại thư mục app): `update.bat minor`, `update.bat major`, `update.bat check` (chỉ quét video và kiểm thử, không đẩy lên).

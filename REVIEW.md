@@ -1,4 +1,12 @@
-# Kiểm tra trước phát hành — Tết Nhà Minn · Xuân Sum Vầy v2.3.0
+# Kiểm tra trước phát hành — Tết Nhà Minn · Xuân Sum Vầy 1.0.0
+Ngày kiểm tra: 22/12/2026. Bản chính thức đầu tiên (đánh số lại từ 2.4.0).
+- Test Node: tất cả bộ kiểm thử đạt (lì xì, thẻ, dữ liệu, trạng thái, Sum vầy, Mừng thọ, album, video, phát hành).
+- 16 màn hình ở khổ 360, 390, 768 và 1280 px: không tràn ngang, không lỗi JavaScript, không ảnh hỏng.
+- Offline 48/48 tài nguyên; album ảnh mở được khi tắt mạng.
+- Cập nhật: máy đang chạy 2.4.0 tự lên 1.0.0, giữ dữ liệu và ảnh.
+- Chưa thử trên iPhone thật: nút chia sẻ ảnh, chọn ảnh HEIC.
+
+## v2.3.0
 Ngày kiểm tra: 22/12/2026. Gộp code 1.5.3 + icon mới. Test Node 11/11 bộ đạt; offline 45/45; 15 màn hình không tràn ngang ở 390 px; mở bao lì xì 50 bao, phiếu lộc hiện sau khi lưu; Sum vầy → Mở lì xì điền đúng người nhận; manifest có icon 192/512/maskable. Chưa thử trên điện thoại thật.
 
 ## v2.2.0

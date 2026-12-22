@@ -34,3 +34,10 @@
   .album-top .album-add{flex:1}
 }
 @media(max-width:360px){.album-home-strip img:nth-child(n+3){display:none}}
+
+/* 1.0.0 — Chữ số kiểu thẳng (lining) ở mọi nơi: Playfair mặc định dùng số kiểu cũ, “0” trông như “o”. */
+*,*::before,*::after{font-variant-numeric:lining-nums!important}
+.time-unit strong,.clock b{font-variant-numeric:lining-nums tabular-nums!important}
+.field-title{font-weight:700;font-size:13px;color:#6f4c40}
+.backup-pick{justify-self:start;cursor:pointer}
+.field input.album-file,input.album-file{position:absolute;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;overflow:hidden}

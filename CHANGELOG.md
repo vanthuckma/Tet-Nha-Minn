@@ -1,4 +1,19 @@
 # Nhật ký phiên bản
+## 1.0.0 — Bản chính thức đầu tiên (22/12/2026)
+Bắt đầu đánh số lại từ 1.0.0 để cả nhà chính thức sử dụng. Máy đang cài bản 2.x tự cập nhật lên 1.0.0 như bình thường, giữ nguyên dữ liệu, lịch sử lì xì và ảnh trong album. Các lần chạy update.bat sau đó tăng tiếp 1.0.1, 1.0.2…
+
+Có trong bản 1.0.0:
+- Lì xì đầu năm: bao nhiều lớp vuốt để bóc, tối đa 50 bao mỗi lượt, lịch sử và đánh dấu đã trao quà, tải CSV.
+- Thiệp & lời chúc: 8 mẫu thiệp, 144 lời chúc, tải ảnh PNG hoặc gửi qua Messenger.
+- Xuân Sum Vầy: danh sách người thân, con giáp, tuổi mụ, trạng thái chúc Tết / lì xì (tự cập nhật theo bao đã mở) / hỏi thăm.
+- Mừng thọ Cha 70 tuổi: việc chuẩn bị, sổ lời chúc, hành trình, chương trình buổi lễ.
+- Album kỷ niệm: thêm nhiều ảnh từ điện thoại, ghi chú, xem offline.
+- Cây lộc xuân, trò chơi, văn hóa & ẩm thực, bé đón Tết, lịch Tết Việt Nam & Nhật Bản, góc gia đình, nhạc & video (thư mục videos).
+- Dùng offline, tự cập nhật khi mở app, nút Kiểm tra cập nhật trong Cài đặt.
+
+Rà soát khi phát hành: chữ số hiển thị kiểu thẳng ở mọi nơi (trước đó số 0 ở Lộc đã nhận trông như chữ “o”); nút chọn tệp sao lưu trong Cài đặt có giao diện tiếng Việt thay cho nút mặc định của trình duyệt.
+
+## Lịch sử phát triển trước 1.0.0
 ## 2.4.0 — Trạng thái lì xì & Album kỷ niệm
 - **Xuân Sum Vầy:** trạng thái lì xì của từng người tự cập nhật theo bao đã mở cho người đó (khớp tên, không phân biệt hoa thường). Mỗi người hiện số bao, tổng tiền, quà và lời chúc đã nhận; còn quà chưa trao thì nút chuyển sang “Chưa trao quà” và có nút “✓ Đã trao” ngay tại Sum vầy. Tổng kết và trang chủ báo số người chưa trao quà. Kết quả bao lì xì có nút “‹ Về Sum vầy”.
 - **Album kỷ niệm** (mục mới, có ở Thêm và trang chủ): chọn nhiều ảnh cùng lúc từ điện thoại, ảnh được thu gọn (~1600 px) và lưu trong bộ nhớ của app (IndexedDB), xem được khi offline; tối đa 500 ảnh; ghi chú từng ảnh, vuốt xem ảnh trước/sau, lưu hoặc chia sẻ lại về máy, xóa ảnh. 12 ảnh cũ trong Góc gia đình được tự chuyển sang album mới.
