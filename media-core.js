@@ -29,6 +29,22 @@
                 url:'./videos/'+encodeURIComponent(x.file)
             }));
     }
-    const api={MAX_COUNT,MAX_FILE,MAX_TOTAL,FOLDER_MAX,kind,check,folderEntries};
+    // Chế độ phát: 'all' = hết bài tự sang bài kế, hết danh sách quay lại đầu; 'one' = lặp lại bài đang phát;
+    // 'once' = phát lần lượt đến hết danh sách rồi dừng.
+    const PLAY_MODES=['all','one','once'];
+    const playMode=v=>PLAY_MODES.includes(v)?v:'all';
+    const nextMode=v=>PLAY_MODES[(PLAY_MODES.indexOf(playMode(v))+1)%PLAY_MODES.length];
+    // Vị trí bài kế tiếp (dir=1) hoặc trước đó (dir=-1); -1 nghĩa là dừng. auto=true khi bài vừa phát xong.
+    function nextIndex(length,index,mode,dir=1,auto=false){
+        if(!(length>0))return -1;
+        const i=Number.isInteger(index)&&index>=0&&index<length?index:0;
+        mode=playMode(mode);
+        if(auto&&mode==='one')return i;
+        const j=i+(dir<0?-1:1);
+        if(j>=0&&j<length)return j;
+        if(auto&&mode==='once')return -1;
+        return (j+length)%length;
+    }
+    const api={MAX_COUNT,MAX_FILE,MAX_TOTAL,FOLDER_MAX,PLAY_MODES,kind,check,folderEntries,playMode,nextMode,nextIndex};
     if(typeof module==='object'&&module.exports)module.exports=api;else root.MediaCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

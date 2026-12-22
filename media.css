@@ -17,3 +17,11 @@
 .media-remove{background:none;flex-shrink:0;color:var(--muted)}
 .media-note{margin-top:16px;font-size:.84rem}
 @media(max-width:520px){.media-banner{grid-template-columns:minmax(0,1fr) 96px;padding:16px;gap:10px}.media-banner img{max-height:126px}.media-banner h2{font-size:1.35rem}.media-row{gap:8px}.media-row .small{padding:8px}.media-banner .btn{font-size:14px}}
+/* Hàng chờ phát: tự chuyển bài, lặp danh sách */
+.media-queue-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.media-queue-bar .btn.outline{min-width:44px;font-size:16px;padding:6px 10px}
+.media-queue-pos{min-width:44px;text-align:center;font-weight:700;color:var(--red);font-size:13px}
+.media-mode{margin-left:auto}
+.media-next-up{margin-top:8px;font-size:12.5px;overflow-wrap:anywhere}
+@media(max-width:420px){.media-mode{margin-left:0;flex-basis:100%}}
+.media-row.playing{background:#fff4dd;border-radius:12px}.media-row.playing .media-play{background:var(--red);color:#fff}

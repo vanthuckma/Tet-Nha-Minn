@@ -64,16 +64,75 @@ async function loadFolderMedia(){
     }catch{folderMedia=[];folderLoaded=navigator.onLine===false?'offline':true}
     renderFolderList();
 }
-function openFolderItem(item){
+const PLAYMODE_KEY='tet-nha-minn-playmode';
+let mediaQueue={source:'',ids:[],index:-1};
+function mediaPlayMode(){try{return MediaCore.playMode(localStorage.getItem(PLAYMODE_KEY))}catch{return 'all'}}
+const playModeLabel={all:'🔁 Lặp cả danh sách',one:'🔂 Lặp bài này',once:'➡️ Phát hết rồi dừng'};
+function queueItems(source){
+    const list=source==='folder'?folderMedia:mediaList;
+    return list.filter(m=>mediaFilter==='all'||m.kind===mediaFilter);
+}
+function queueItem(i){
+    const list=mediaQueue.source==='folder'?folderMedia:mediaList;
+    return list.find(m=>m.id===mediaQueue.ids[i])||null;
+}
+function openFolderItem(item){startQueue('folder',item)}
+function openMediaItem(item){startQueue('library',item)}
+// Bấm phát một tệp: danh sách đang hiện (cùng nguồn, theo bộ lọc) trở thành hàng chờ phát.
+function startQueue(source,item){
     if(!item||route!=='music')return;
-    stopMediaPlayer();
-    mediaSelected=item.id;
+    const ids=queueItems(source).map(m=>m.id);
+    if(!ids.includes(item.id))ids.unshift(item.id);
+    mediaQueue={source,ids,index:ids.indexOf(item.id)};
+    playQueueAt(mediaQueue.index,true);
+}
+function playQueueAt(i,scroll=false){
+    const item=queueItem(i);
+    if(!item||route!=='music')return;
+    mediaQueue.index=i;
     const player=document.querySelector('#media-player');if(!player)return;
-    player.innerHTML=`<strong class="media-playing-title">${esc(item.name)}</strong>`+(item.kind==='video'?'<video controls playsinline preload="metadata" class="media-video"></video>':'<audio controls preload="metadata" class="audio"></audio>')+'<p class="muted">Đang phát trực tuyến từ thư mục videos.</p>';
-    const element=player.querySelector('video,audio');element.src=item.url;
-    element.addEventListener('error',()=>toast(navigator.onLine===false?'Cần mạng để xem video này, hoặc bấm “Lưu máy” khi có mạng.':'Không phát được tệp. Video MP4 H.264/AAC thường tương thích tốt.'));
-    element.play?.().catch(()=>{});
-    document.querySelector('#media-player-panel')?.scrollIntoView({block:'nearest',behavior:'smooth'});
+    const tag=item.kind==='video'?'VIDEO':'AUDIO';
+    let element=player.querySelector('video,audio');
+    // Giữ nguyên thẻ phát khi cùng loại để iPhone cho phép tự phát bài kế tiếp.
+    if(!element||element.tagName!==tag){
+        stopMediaPlayer();
+        player.innerHTML=`<strong class="media-playing-title"></strong>`+(item.kind==='video'?'<video controls playsinline preload="metadata" class="media-video"></video>':'<audio controls preload="metadata" class="audio"></audio>')+
+            `<div class="media-queue-bar"><button class="btn outline small" data-action="media-prev" aria-label="Bài trước">⏮</button><span class="media-queue-pos"></span><button class="btn outline small" data-action="media-next" aria-label="Bài kế tiếp">⏭</button><button class="btn secondary small media-mode" data-action="media-mode"></button></div><p class="muted media-next-up"></p>`;
+        element=player.querySelector('video,audio');
+        element.addEventListener('ended',mediaEnded);
+        element.addEventListener('error',()=>{if(!element.getAttribute('src'))return;toast(mediaQueue.source==='folder'&&navigator.onLine===false?'Cần mạng để xem video này, hoặc bấm “Lưu máy” khi có mạng.':'Không phát được tệp. Video MP4 H.264/AAC thường tương thích tốt.')});
+    }else{
+        element.pause();
+        if(mediaURL){URL.revokeObjectURL(mediaURL);mediaURL=null}
+    }
+    mediaToken++;
+    mediaSelected=item.id;
+    let src=item.url;
+    if(item.blob){mediaURL=URL.createObjectURL(item.blob);src=mediaURL}
+    element.src=src;
+    player.querySelector('.media-playing-title').textContent=item.name;
+    refreshQueueBar();
+    const p=element.play?.();
+    const token=mediaToken;p?.catch?.(e=>{if(e?.name==='AbortError'||token!==mediaToken)return;const n=player.querySelector('.media-next-up');if(n)n.textContent='Bấm ▶ trên trình phát để bắt đầu.'});
+    if(scroll)document.querySelector('#media-player-panel')?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function refreshQueueBar(){
+    document.querySelectorAll('.media-row').forEach(r=>{const b=r.querySelector('[data-value]');r.classList.toggle('playing',!!b&&b.dataset.value===mediaSelected)});
+    const player=document.querySelector('#media-player');if(!player)return;
+    const mode=mediaPlayMode(),len=mediaQueue.ids.length;
+    const pos=player.querySelector('.media-queue-pos');if(pos)pos.textContent=len?(mediaQueue.index+1)+'/'+len:'';
+    const btn=player.querySelector('.media-mode');if(btn){btn.textContent=playModeLabel[mode];btn.setAttribute('aria-label','Chế độ phát: '+playModeLabel[mode]+'. Bấm để đổi.')}
+    player.querySelectorAll('[data-action="media-prev"],[data-action="media-next"]').forEach(b=>b.disabled=len<2);
+    const n=player.querySelector('.media-next-up');
+    if(n){const j=MediaCore.nextIndex(len,mediaQueue.index,mode,1,true);const next=j>=0?queueItem(j):null;
+        n.textContent=mode==='one'?'Bài này sẽ được phát lại khi kết thúc.':next&&len>1?'Tiếp theo: '+next.name:mode==='once'?'Đây là bài cuối, phát xong sẽ dừng.':'Phát xong sẽ phát lại bài này.'}
+}
+function mediaEnded(){
+    const mode=mediaPlayMode(),len=mediaQueue.ids.length;
+    const j=MediaCore.nextIndex(len,mediaQueue.index,mode,1,true);
+    if(j<0){const n=document.querySelector('.media-next-up');if(n)n.textContent='Đã phát hết danh sách.';return}
+    if(j===mediaQueue.index){const el=document.querySelector('#media-player video,#media-player audio');if(el){el.currentTime=0;el.play?.().catch(()=>{})}return}
+    playQueueAt(j);
 }
 async function saveFolderItem(item){
     if(!item)return;
@@ -94,7 +153,7 @@ async function loadMediaLibrary(){
     }catch{
         mediaList=[...mediaSession];
     }
-    mediaLoaded=true;renderMediaList();renderFolderList();
+    mediaLoaded=true;renderMediaList();renderFolderList();refreshQueueBar();
 }
 async function addMediaFiles(files){
     if(mediaBusy)return toast('Đang lưu tệp. Vui lòng đợi.');
@@ -125,18 +184,6 @@ function stopMediaPlayer(){
     if(mediaURL)URL.revokeObjectURL(mediaURL);
     mediaURL=null;mediaSelected=null;
 }
-function openMediaItem(item){
-    if(!item||route!=='music')return;
-    stopMediaPlayer();
-    mediaSelected=item.id;
-    mediaURL=URL.createObjectURL(item.blob);
-    const player=document.querySelector('#media-player');
-    if(!player)return;
-    player.innerHTML=`<strong class="media-playing-title">${esc(item.name)}</strong>`+(item.kind==='video'?'<video controls playsinline preload="metadata" class="media-video"></video>':'<audio controls preload="metadata" class="audio"></audio>')+'<p class="muted">Nhấn nút phát để thưởng thức.</p>';
-    const element=player.querySelector('video,audio');element.src=mediaURL;
-    element.addEventListener('error',()=>toast('Thiết bị không phát được định dạng này. Video MP4 H.264/AAC thường tương thích tốt.'));
-    document.querySelector('#media-player-panel')?.scrollIntoView({block:'nearest'});
-}
 async function clearMedia(){
     stopMediaPlayer();mediaSession=[];mediaList=[];
     try{await mediaTransaction('readwrite',s=>s.clear())}catch{toast('Không thể xác nhận đã xóa thư viện nhạc/video. Hãy kiểm tra lại.');return false}
@@ -152,13 +199,22 @@ async function mediaAction(action,element){
         case 'media-folder-play':openFolderItem(folderMedia.find(m=>m.id===id));break;
         case 'media-folder-save':await saveFolderItem(folderMedia.find(m=>m.id===id));break;
         case 'media-play':openMediaItem(mediaList.find(m=>m.id===id));break;
+        case 'media-next':case 'media-prev':{
+            const len=mediaQueue.ids.length;if(len<2)return;
+            playQueueAt(MediaCore.nextIndex(len,mediaQueue.index,'all',action==='media-prev'?-1:1));break;
+        }
+        case 'media-mode':{
+            const mode=MediaCore.nextMode(mediaPlayMode());
+            try{localStorage.setItem(PLAYMODE_KEY,mode)}catch{}
+            refreshQueueBar();toast(playModeLabel[mode]);break;
+        }
         case 'media-delete':{
             const item=mediaList.find(m=>m.id===id);
             if(!item||!confirm('Xóa tệp "'+item.name+'" khỏi thư viện? Tệp gốc trên máy không bị xóa.'))return;
             if(mediaBusy)return toast('Đang lưu tệp, vui lòng đợi.');
             if(item.session)mediaSession=mediaSession.filter(m=>m.id!==id);
             else try{await mediaTransaction('readwrite',s=>s.delete(id))}catch{return toast('Chưa xóa được tệp.')}
-            if(mediaSelected===id){stopMediaPlayer();document.querySelector('#media-player').innerHTML='<p class="empty">Hãy chọn tệp khác.</p>'}
+            if(mediaSelected===id){stopMediaPlayer();document.querySelector('#media-player').innerHTML='<p class="empty">Hãy chọn tệp khác.</p>'}if(mediaQueue.source==='library'){const cur=mediaQueue.ids[mediaQueue.index];mediaQueue.ids=mediaQueue.ids.filter(x=>x!==id);mediaQueue.index=Math.max(0,mediaQueue.ids.indexOf(cur));refreshQueueBar()}
             await loadMediaLibrary();break;
         }
     }
