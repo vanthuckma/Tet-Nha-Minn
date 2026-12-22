@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const src=fs.readFileSync('app.js','utf8');
 const fragment=src.slice(src.indexOf('function home(){'),src.indexOf('\nfunction wishes(){'));
-const context={S:{name:''},esc:x=>x,countdown:()=>'',tile:()=>'',sumVayHomeCard:()=>'',thoHomeCard:()=>''};
+const context={S:{name:''},esc:x=>x,countdown:()=>'',tile:()=>'',sumVayHomeCard:()=>'',thoHomeCard:()=>'',albumHomeCard:()=>''};
 const html=vm.runInNewContext(fragment+'\nhome()',context);
 assert(!html.includes('hero-brand'));
 assert(html.includes('<div class="eyebrow">Xuân Đinh Mùi 2027</div>'));

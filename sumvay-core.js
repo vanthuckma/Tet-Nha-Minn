@@ -19,6 +19,7 @@
     ]);
     const relationIds=RELATIONS.map(r=>r[0]);
     const text=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+    const nameKey=s=>typeof s==='string'?s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase():'';
     const validYear=y=>Number.isInteger(y)&&y>=1900&&y<=TET_YEAR;
     function canChi(year){
         if(!validYear(year))return null;
@@ -52,10 +53,22 @@
                 year:validYear(m.year)?m.year:0,wished:m.wished===true,lixi:m.lixi===true,called:m.called===true};
         });
     }
-    function stats(members){
+    // Trạng thái lì xì của một người: gộp dấu tích tay với các bao đã mở mang tên người đó.
+    function lixiInfo(member,history){
+        const key=nameKey(member?.name);
+        const recs=key&&Array.isArray(history)?history.filter(p=>p&&typeof p==='object'&&nameKey(p.person)===key):[];
+        const pending=recs.filter(p=>p.type!=='wish'&&!p.delivered).length;
+        const money=recs.filter(p=>p.type==='money').reduce((a,p)=>a+(Number(p.value)||0),0);
+        const status=pending?'pending':recs.length||member?.lixi===true?'done':'none';
+        return {count:recs.length,pending,money,gifts:recs.filter(p=>p.type==='gift').length,wishes:recs.filter(p=>p.type==='wish').length,status,fromPackets:recs.length>0};
+    }
+    const complete=(m,history)=>m.wished&&m.called&&lixiInfo(m,history).status==='done';
+    function stats(members,history=[]){
         const n=members.length;
         const count=k=>members.filter(m=>m[k]).length;
-        return {total:n,wished:count('wished'),lixi:count('lixi'),called:count('called')};
+        return {total:n,wished:count('wished'),lixi:members.filter(m=>lixiInfo(m,history).status==='done').length,
+            pending:members.filter(m=>lixiInfo(m,history).status==='pending').length,called:count('called')};
     }
-    return {TET_YEAR,MAX,RELATIONS,canChi,ages,isBirthYearOfSheep,relation,makeMember,normalizeMembers,stats};
+    const findByName=(members,name)=>{const k=nameKey(name);return k&&Array.isArray(members)?members.find(m=>nameKey(m.name)===k)||null:null};
+    return {TET_YEAR,MAX,RELATIONS,canChi,ages,isBirthYearOfSheep,relation,makeMember,normalizeMembers,stats,lixiInfo,complete,findByName,nameKey};
 });

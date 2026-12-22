@@ -12,6 +12,7 @@ Không backend, không tài khoản, không quảng cáo. Mọi dữ liệu nằ
 | 🧧 Lì xì đầu năm | Chuẩn bị bao (tiền, quà, lời chúc, tối đa 50 bao/lượt), xáo, vuốt lên để bóc niêm phong và rút phiếu lộc, ghi người nhận, đánh dấu đã trao quà, lịch sử 2.000 kết quả và tải CSV. Chỉ để vui trong gia đình, không thanh toán hay chuyển tiền. |
 | 💌 Thiệp & lời chúc | 8 mẫu thiệp (4 tranh Dê Bông + Đêm giao thừa, Mừng thọ, Sen hồng, Phú Sĩ mai vàng), 144 lời chúc theo 10 nhóm (có Việt–Nhật, Xa quê, Mừng thọ), xuất ảnh PNG 1080×1350, chia sẻ qua Messenger/Zalo/LINE bằng menu chia sẻ của máy. |
 | 🏮 **Xuân Sum Vầy** (mới) | Danh sách người thân: quan hệ, năm sinh → con giáp, tuổi mụ 2027, đánh dấu “Năm tuổi”. Tích đã chúc Tết / đã lì xì / đã hỏi thăm. Một chạm để tạo thiệp đúng đối tượng hoặc mở lì xì cho người đó. 16 gợi ý hoạt động sum vầy (có gợi ý cho gia đình ở Nhật). |
+| 📷 Album kỷ niệm | Thêm nhiều ảnh từ điện thoại, ghi chú, xem offline (IndexedDB, tối đa 500 ảnh), lưu/chia sẻ lại về máy. |
 | 🍑 **Mừng thọ** (mới) | Lễ mừng thọ Cha 70 tuổi (đổi được người và mốc tuổi): đếm ngày, việc chuẩn bị, sổ lời chúc con cháu, hành trình cuộc đời, chương trình buổi lễ, tạo thiệp mừng thọ một chạm. |
 | 🌼 Cây lộc xuân | 42 thông điệp đầu năm, ưu tiên lộc chưa hái. |
 | 🎲 Trò chơi Tết | Lật thẻ, đố vui (kho 42 câu, 10 câu/lượt), gói bánh chưng, trang trí cây xuân. |

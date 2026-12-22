@@ -1,0 +1,18 @@
+const assert=require('assert');const A=require('../album-core.js');
+assert.deepEqual(A.fit(4032,3024,1600),{w:1600,h:1200});
+assert.deepEqual(A.fit(800,600,1600),{w:800,h:600});
+assert.equal(A.fit(0,10,100),null);
+assert.equal(A.caption('  Gói   bánh  '),'Gói bánh');
+assert.equal(A.caption('x'.repeat(300)).length,A.CAPTION);
+assert.equal(A.accept({type:'image/jpeg',size:1000}),'');
+assert.equal(A.accept({type:'',name:'IMG_1.HEIC',size:1000}),'');
+assert.ok(A.accept({type:'video/mp4',name:'a.mp4',size:10}));
+assert.ok(A.accept({type:'image/png',size:A.MAX_FILE+1}));
+assert.equal(A.room(498,5),2);assert.equal(A.room(500,1),0);
+const r=A.makeRecord({takenAt:1000,caption:' Tết '},5000);
+assert.equal(r.takenAt,1000);assert.equal(r.caption,'Tết');assert.ok(r.id.startsWith('p'));
+assert.equal(A.makeRecord({},5000).takenAt,5000);
+assert.deepEqual(A.sort([{takenAt:1,addedAt:1},{takenAt:3,addedAt:1},{takenAt:3,addedAt:2}]).map(p=>p.takenAt+'-'+p.addedAt),['3-2','3-1','1-1']);
+assert.equal(A.dateLabel(new Date(2027,1,6).getTime()),'06/02/2027');
+assert.equal(A.sizeLabel(3*1048576),'3,0 MB');
+console.log('Album kỷ niệm: resize maths, file checks, limits, sorting PASS');

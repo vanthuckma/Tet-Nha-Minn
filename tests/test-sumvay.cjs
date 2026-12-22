@@ -17,5 +17,16 @@ assert.equal(norm.length,SV.MAX);assert.notEqual(norm[0].id,norm[1].id);assert.e
 const base={name:'',pool:[{type:'wish',value:'Chúc mừng năm mới!'}],history:[],tasks:[],album:[],fortunes:[],favorites:[],decor:[],members:[]};
 assert.deepEqual(S.normalize({members:'bad'},base,L).members,[]);
 assert.equal(S.normalize({members:[m]},base,L).members[0].name,'Bà nội');
-assert.deepEqual(SV.stats([{wished:true,lixi:false,called:true},{wished:true,lixi:false,called:false}]),{total:2,wished:2,lixi:0,called:1});
+assert.deepEqual(SV.stats([{wished:true,lixi:false,called:true},{wished:true,lixi:false,called:false}]),{total:2,wished:2,lixi:0,pending:0,called:1});
 console.log('Sum vầy: can chi, tuổi mụ, relation→wish mapping, member validation PASS');
+// Trạng thái lì xì gộp với lịch sử bao đã mở (khớp tên, không phân biệt hoa thường/khoảng trắng).
+const hist=[{person:' bà  NỘI',type:'money',value:'50000',delivered:false},{person:'Bà nội',type:'wish',value:'Chúc',delivered:true},{person:'Bố',type:'gift',value:'Áo',delivered:true}];
+let li=SV.lixiInfo({name:'Bà nội'},hist);
+assert.equal(li.status,'pending');assert.equal(li.count,2);assert.equal(li.money,50000);
+assert.equal(SV.lixiInfo({name:'Bố'},hist).status,'done');
+assert.equal(SV.lixiInfo({name:'Mẹ',lixi:true},hist).status,'done');
+assert.equal(SV.lixiInfo({name:'Mẹ'},hist).status,'none');
+assert.deepEqual(SV.stats([{name:'Bà nội'},{name:'Bố'},{name:'Mẹ'}],hist),{total:3,wished:0,lixi:1,pending:1,called:0});
+assert.equal(SV.findByName([{name:'Bà nội'}],'bà nội ').name,'Bà nội');
+assert.equal(SV.complete({name:'Bố',wished:true,called:true},hist),true);
+console.log('Sum vầy: lì xì status from opened packets PASS');

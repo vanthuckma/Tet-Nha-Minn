@@ -59,3 +59,11 @@
 @media(display-mode:standalone){.topbar{padding-top:max(8px,env(safe-area-inset-top))}}
 h1,h2,h3,.sv-stat b,.time-unit strong,.date-box,.envelope b,.lucky-count,.result h2{font-variant-numeric:lining-nums}
 .brand img,.mobile-brand img{border-radius:22%;box-shadow:0 2px 6px #8a3a2a26}
+/* v2.4 — trạng thái lì xì theo bao đã mở */
+.sv-check.warn{background:#fff1d6;border-color:#e8c27a;color:#8a5a12}
+.sv-pending-count{display:block;font-style:normal;color:#a0661a;font-weight:700;font-size:12px;margin-top:4px}
+.sv-lixi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;border-radius:12px;padding:8px 10px;margin:0 0 8px;background:#eef5ea;color:#2f6548}
+.sv-lixi.pending{background:#fff4dd;color:#7d5313}
+.sv-lixi-state{font-weight:700}
+.sv-lixi .sv-deliver{min-height:32px;padding:5px 10px;font-size:12px}
+.sv-lixi-link{margin-left:auto;font-weight:700;color:var(--red)}

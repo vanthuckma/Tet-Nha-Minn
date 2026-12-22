@@ -1,4 +1,9 @@
 # Nhật ký phiên bản
+## 2.4.0 — Trạng thái lì xì & Album kỷ niệm
+- **Xuân Sum Vầy:** trạng thái lì xì của từng người tự cập nhật theo bao đã mở cho người đó (khớp tên, không phân biệt hoa thường). Mỗi người hiện số bao, tổng tiền, quà và lời chúc đã nhận; còn quà chưa trao thì nút chuyển sang “Chưa trao quà” và có nút “✓ Đã trao” ngay tại Sum vầy. Tổng kết và trang chủ báo số người chưa trao quà. Kết quả bao lì xì có nút “‹ Về Sum vầy”.
+- **Album kỷ niệm** (mục mới, có ở Thêm và trang chủ): chọn nhiều ảnh cùng lúc từ điện thoại, ảnh được thu gọn (~1600 px) và lưu trong bộ nhớ của app (IndexedDB), xem được khi offline; tối đa 500 ảnh; ghi chú từng ảnh, vuốt xem ảnh trước/sau, lưu hoặc chia sẻ lại về máy, xóa ảnh. 12 ảnh cũ trong Góc gia đình được tự chuyển sang album mới.
+- Đặt lại dữ liệu cũng xóa album.
+
 ## 2.3.4 — Khung chào gọn bằng tranh Lucky
 - Trên điện thoại, khung chào thu nhỏ đúng bằng tranh Lucky (tỉ lệ 3:2), chữ nhỏ lại cho vừa; bỏ dòng “Tết Nhà Minn” trùng với thanh tiêu đề.
 

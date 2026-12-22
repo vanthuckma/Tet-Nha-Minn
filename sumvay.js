@@ -30,30 +30,31 @@ function memberLine(m){
 }
 function sumVayScreen(){
     const members=S.members;
-    const st=SV.stats(members);
+    const st=SV.stats(members,S.history);
     const pct=k=>st.total?Math.round(st[k]/st.total*100):0;
-    const shown=members.filter(m=>sumVayFilter==='all'||sumVayFilter==='todo'&&!(m.wished&&m.lixi&&m.called));
+    const shown=members.filter(m=>sumVayFilter==='all'||sumVayFilter==='todo'&&!SV.complete(m,S.history));
     const idea=sumVayIdeas[sumVayIdea];
     return head('Xuân Sum Vầy','Danh sách người thân của nhà mình: nhớ chúc Tết, lì xì và hỏi thăm từng người, để không ai bị quên trong ngày xuân.')+
     `<section class="panel sv-summary">
         <div class="sv-stat"><b>${st.wished}/${st.total}</b><span>💌 Đã chúc Tết</span><div class="progress"><span style="width:${pct('wished')}%"></span></div></div>
-        <div class="sv-stat"><b>${st.lixi}/${st.total}</b><span>🧧 Đã lì xì</span><div class="progress"><span style="width:${pct('lixi')}%"></span></div></div>
+        <div class="sv-stat"><b>${st.lixi}/${st.total}</b><span>🧧 Đã lì xì</span><div class="progress"><span style="width:${pct('lixi')}%"></span></div>${st.pending?`<em class="sv-pending-count">${st.pending} người chưa trao quà</em>`:''}</div>
         <div class="sv-stat"><b>${st.called}/${st.total}</b><span>📞 Đã hỏi thăm</span><div class="progress"><span style="width:${pct('called')}%"></span></div></div>
     </section>
     <div class="split">
     <section class="panel">
         <div class="row between"><h2>Người thân</h2>${members.length?tabs([['all','Tất cả'],['todo','Còn thiếu']],sumVayFilter,'sv-filter'):''}</div>
-        ${shown.length?`<ul class="sv-list">${shown.map(m=>{const cc=SV.canChi(m.year);return `<li class="sv-member">
+        ${shown.length?`<ul class="sv-list">${shown.map(m=>{const cc=SV.canChi(m.year),li=SV.lixiInfo(m,S.history);return `<li class="sv-member">
             <div class="sv-avatar" aria-hidden="true">${cc?cc.animal:'🏮'}</div>
             <div class="sv-info"><b>${esc(m.name)}</b>${SV.isBirthYearOfSheep(m.year)?'<span class="pill sv-badge">Năm tuổi 🐐</span>':''}${m.year&&SV.ages(m.year).mu>=60&&SV.ages(m.year).mu%10===0?`<a class="pill sv-badge sv-tho" href="#mungtho">Mừng thọ ${SV.ages(m.year).mu} 🍑</a>`:''}<small>${memberLine(m)}</small>
                 <div class="sv-checks">
                     <button class="sv-check ${m.wished?'on':''}" data-action="sv-toggle" data-value="wished" data-id="${esc(m.id)}" aria-pressed="${m.wished}">💌 Chúc Tết</button>
-                    <button class="sv-check ${m.lixi?'on':''}" data-action="sv-toggle" data-value="lixi" data-id="${esc(m.id)}" aria-pressed="${m.lixi}">🧧 Lì xì</button>
+                    <button class="sv-check ${li.status==='done'?'on':li.status==='pending'?'warn':''}" data-action="sv-toggle" data-value="lixi" data-id="${esc(m.id)}" aria-pressed="${li.status==='done'}">🧧 ${li.status==='pending'?'Chưa trao quà':'Lì xì'}</button>
                     <button class="sv-check ${m.called?'on':''}" data-action="sv-toggle" data-value="called" data-id="${esc(m.id)}" aria-pressed="${m.called}">📞 Hỏi thăm</button>
                 </div>
+                ${li.count?`<div class="sv-lixi ${li.status}"><span>🧧 Đã mở ${li.count} bao${li.money?' · '+money(li.money):''}${li.gifts?' · '+li.gifts+' quà':''}${li.wishes?' · '+li.wishes+' lời chúc':''}</span><span class="sv-lixi-state">${li.pending?li.pending+' món chưa trao':'Đã trao đủ ✓'}</span>${li.pending?`<button class="btn small sv-deliver" data-action="sv-deliver" data-id="${esc(m.id)}">✓ Đã trao</button>`:''}<a class="sv-lixi-link" href="#history">Xem</a></div>`:''}
                 <div class="sv-actions">
                     <button class="btn small secondary" data-action="sv-card" data-id="${esc(m.id)}">Tạo thiệp</button>
-                    <button class="btn small outline" data-action="sv-lucky" data-id="${esc(m.id)}">Mở lì xì</button>
+                    <button class="btn small outline" data-action="sv-lucky" data-id="${esc(m.id)}">${li.count?'Mở thêm bao':'Mở lì xì'}</button>
                     <button class="btn small outline sv-del" data-action="sv-delete" data-id="${esc(m.id)}" aria-label="Xóa ${esc(m.name)}">×</button>
                 </div>
             </div></li>`}).join('')}</ul>`:
@@ -96,12 +97,34 @@ function sumVayAction(a,e){
         break;
     }
     case 'sv-toggle':{
-        const m=sumVayFind(id);if(!m||!['wished','lixi','called'].includes(e.dataset.value))return;
-        m[e.dataset.value]=!m[e.dataset.value];
+        const m=sumVayFind(id),k=e.dataset.value;if(!m||!['wished','lixi','called'].includes(k))return;
+        if(k==='lixi'){
+            const li=SV.lixiInfo(m,S.history);
+            if(li.pending)return sumVayAction('sv-deliver',e);
+            if(li.fromPackets&&!m.lixi)return toast(m.name+' đã nhận lì xì qua bao. Xem chi tiết ở Lộc đã nhận.');
+        }
+        m[k]=!m[k];
         save();render();
-        if(m.wished&&m.lixi&&m.called){toast('Trọn vẹn yêu thương với '+m.name+' 💛');confetti()}
+        if(SV.complete(m,S.history)){toast('Trọn vẹn yêu thương với '+m.name+' 💛');confetti()}
         break;
     }
+    case 'sv-deliver':{
+        const m=sumVayFind(id);if(!m)return;
+        const li=SV.lixiInfo(m,S.history);if(!li.pending)return;
+        if(!confirm('Xác nhận đã trao '+li.pending+' món lì xì cho '+m.name+'?'))return;
+        const key=SV.nameKey(m.name);
+        if(save({...S,history:S.history.map(p=>p&&p.type!=='wish'&&!p.delivered&&SV.nameKey(p.person)===key?{...p,delivered:true}:p)})){
+            render();
+            const done=SV.complete(sumVayFind(id)||m,S.history);
+            toast(done?'Trọn vẹn yêu thương với '+m.name+' 💛':'Đã trao lì xì cho '+m.name);
+            if(done)confetti();
+        }
+        break;
+    }
+    case 'sv-back':
+        if(document.querySelector('#dialog')?.open)document.querySelector('#dialog').close();
+        go('sumvay');
+        break;
     case 'sv-delete':{
         const m=sumVayFind(id);
         if(m&&confirm('Xóa '+m.name+' khỏi danh sách?')){S.members=S.members.filter(x=>x.id!==id);save();render()}
@@ -120,8 +143,9 @@ function sumVayAction(a,e){
         break;
     }
     case 'sv-reset':
-        if(confirm('Bỏ mọi dấu tích chúc Tết, lì xì, hỏi thăm? Danh sách người thân vẫn được giữ.')){
+        if(confirm('Bỏ mọi dấu tích chúc Tết, lì xì, hỏi thăm? Danh sách người thân và lịch sử bao đã mở vẫn được giữ.')){
             S.members.forEach(m=>{m.wished=m.lixi=m.called=false});save();render();
+            if(S.history.some(p=>SV.findByName(S.members,p?.person)))toast('Các bao đã mở vẫn nằm trong Lộc đã nhận.');
         }
         break;
     case 'sv-idea':sumVayIdea=(sumVayIdea+1)%sumVayIdeas.length;render();break;
