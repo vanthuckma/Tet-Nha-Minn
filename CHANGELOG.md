@@ -1,4 +1,7 @@
 # Nhật ký phiên bản
+## 2.3.3 — Chữ nằm trên tranh Lucky
+- Trên điện thoại, ba dòng “Xuân sum vầy / Cả nhà về / Tết hạnh phúc” nằm ngay trên tranh Lucky như bản máy tính, không còn tách chữ và tranh.
+
 ## 2.3.2 — Cập nhật chắc chắn trên iPhone
 - Mở app mà có bản mới thì tự chuyển sang bản mới ngay (giữ dữ liệu), không cần chờ thanh thông báo.
 - Hiện thông báo “Đã cập nhật lên v…” sau khi cập nhật.

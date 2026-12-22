@@ -45,3 +45,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
   .hero .btn{font-size:14px;min-height:44px}
   .hero::after{content:"";display:block;width:100%;height:clamp(150px,43vw,255px);background:url('./assets/hero.webp') center 65%/cover no-repeat;border-radius:0 0 20px 20px}
 }
+
+/* v2.3.3 — Điện thoại: ba dòng thông điệp nằm ngay trên tranh Lucky (không tách rời). */
+@media(max-width:760px){
+  .hero{display:flex;align-items:flex-start;min-height:clamp(410px,112vw,500px);background:#fce5b4 url('./assets/hero.webp') 72% center/cover no-repeat;border-radius:22px}
+  .hero::after{display:none}
+  .hero:before{display:block;background:linear-gradient(90deg,#fff4dcf7 0%,#fff2d6e6 38%,#fff0ce80 58%,transparent 76%)}
+  .hero-copy{max-width:66%;width:auto;padding:24px 16px 20px}
+  .hero h1.hero-title{font-size:clamp(27px,8vw,36px);margin:8px 0 12px}
+  .hero p{font-size:13px;max-width:200px;margin-bottom:16px}
+  .hero .btn{font-size:13px;padding:10px 13px}
+}
+@media(max-width:360px){.hero-copy{max-width:72%}.hero h1.hero-title{font-size:26px}}
