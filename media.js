@@ -74,22 +74,34 @@ function mediaSearch(q){
 }
 document.addEventListener('input',e=>{if(e.target.id==='media-search')mediaSearch(e.target.value)});
 document.addEventListener('keydown',e=>{if(e.target.id==='media-search'&&e.key==='Enter'){e.preventDefault();e.target.blur()}if(e.target.id==='yt-url'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-action="media-yt-add"]')?.click()}});
+const FOLDER_LIST_KEY='tet-nha-minn-folder-list';
+let folderOnline=true;
+const folderNeedsNet=m=>!folderOnline&&!savedCopy(m);
 function renderFolderList(){
     const el=document.querySelector('#folder-list');if(!el)return;
-    const all=document.querySelector('#folder-save-all-row');if(all)all.hidden=!(folderLoaded===true&&folderMedia.filter(m=>!savedCopy(m)).length>1);
-    const items=folderMedia.filter(m=>(mediaFilter==='all'||m.kind===mediaFilter)&&MediaCore.matches(m.name,mediaQuery));
-    const usage=document.querySelector('#folder-usage');if(usage)usage.textContent=folderMedia.length?folderMedia.length+' tệp':'';
+    const all=document.querySelector('#folder-save-all-row');if(all)all.hidden=!(folderLoaded===true&&folderOnline&&folderMedia.filter(m=>!savedCopy(m)).length>1);
+    // Video đã lưu về máy chỉ hiện ở mục “Trên máy”, không lặp lại ở danh sách này.
+    const items=folderMedia.filter(m=>!savedCopy(m)&&(mediaFilter==='all'||m.kind===mediaFilter)&&MediaCore.matches(m.name,mediaQuery));
+    const savedN=folderMedia.filter(m=>savedCopy(m)).length;
+    const usage=document.querySelector('#folder-usage');if(usage)usage.textContent=folderMedia.length?(folderMedia.length-savedN)+' tệp'+(savedN?' · '+savedN+' đã lưu máy':''):'';
     if(!folderLoaded){el.innerHTML='<p class="muted">Đang tải danh sách…</p>';return}
-    if(folderLoaded==='offline'){el.innerHTML='<p class="empty">Cần kết nối mạng để xem danh sách video của nhà Minn. Video đã “Lưu máy” nằm ở Thư viện của bạn bên dưới.</p>';return}
-    el.innerHTML=items.length?items.map(m=>`<article class="media-row"><button class="media-play" data-action="media-folder-play" data-value="${esc(m.id)}" aria-label="Phát ${esc(m.name)}">${m.kind==='video'?'▶':'♫'}</button><div class="media-row-info"><strong>${esc(m.name)}</strong><small>${m.kind==='video'?'Video':'Nhạc'}${m.size?' · '+mediaBytes(m.size):''} · ${savedCopy(m)?'✓ Đã lưu máy, xem offline':navigator.onLine===false?'Cần mạng':'Trực tuyến'}</small></div><button class="btn secondary small" data-action="media-folder-play" data-value="${esc(m.id)}">Xem</button>${savedCopy(m)?'':`<button class="btn outline small" data-action="media-folder-save" data-value="${esc(m.id)}" aria-label="Lưu ${esc(m.name)} vào máy">↓ Lưu máy</button>`}</article>`).join(''):
-        '<p class="empty">'+(folderMedia.length?'Không có tệp trong mục này.':'Chưa có video nào trong thư mục videos.')+'</p>';
+    if(folderLoaded==='offline'){el.innerHTML='<p class="empty">Cần kết nối mạng để xem danh sách video của nhà Minn. Video đã “Lưu máy” nằm ở mục “Trên máy · nghe offline” ở trên.</p>';return}
+    el.innerHTML=(folderOnline?'':'<p class="muted folder-offline-note">Đang không có mạng: các video dưới đây cần mạng để xem. Video đã lưu máy nằm ở mục “Trên máy · nghe offline” ở trên.</p>')+(items.length?items.map(m=>`<article class="media-row${folderNeedsNet(m)?' needs-net':''}"><button class="media-play" data-action="media-folder-play" data-value="${esc(m.id)}" aria-label="Phát ${esc(m.name)}">${m.kind==='video'?'▶':'♫'}</button><div class="media-row-info"><strong>${esc(m.name)}</strong><small>${m.kind==='video'?'Video':'Nhạc'}${m.size?' · '+mediaBytes(m.size):''} · ${savedCopy(m)?'✓ Đã lưu máy, xem offline':navigator.onLine===false?'Cần mạng':'Trực tuyến'}</small></div><button class="btn secondary small" data-action="media-folder-play" data-value="${esc(m.id)}">Xem</button>${savedCopy(m)?'':`<button class="btn outline small" data-action="media-folder-save" data-value="${esc(m.id)}" aria-label="Lưu ${esc(m.name)} vào máy">↓ Lưu máy</button>`}</article>`).join(''):
+        '<p class="empty">'+(folderMedia.length&&savedN===folderMedia.length?'Tất cả video của nhà Minn đã lưu về máy ✓ Xem ở mục “Trên máy · nghe offline” ở trên.':folderMedia.length?'Không có tệp trong mục này.':'Chưa có video nào trong thư mục videos.')+'</p>');
 }
 async function loadFolderMedia(){
     try{
         const res=await fetch('./videos/videos.json',{cache:'no-cache'});
         if(!res.ok)throw Error(res.status);
-        folderMedia=MediaCore.folderEntries(await res.json());folderLoaded=true;
-    }catch{folderMedia=[];folderLoaded=navigator.onLine===false?'offline':true}
+        const raw=await res.json();
+        folderMedia=MediaCore.folderEntries(raw);folderLoaded=true;folderOnline=true;
+        try{localStorage.setItem(FOLDER_LIST_KEY,JSON.stringify(raw))}catch{}
+    }catch{
+        // Không có mạng: dùng danh sách đã nhớ lần trước để video đã "Lưu máy" vẫn hiện và phát được.
+        folderOnline=false;
+        try{folderMedia=MediaCore.folderEntries(JSON.parse(localStorage.getItem(FOLDER_LIST_KEY)||'null'))}catch{folderMedia=[]}
+        folderLoaded=folderMedia.length?true:navigator.onLine===false?'offline':true;
+    }
     renderFolderList();
 }
 const PLAYMODE_KEY='tet-nha-minn-playmode';
@@ -97,7 +109,7 @@ let mediaQueue={source:'',ids:[],index:-1};
 function mediaPlayMode(){try{return MediaCore.playMode(localStorage.getItem(PLAYMODE_KEY))}catch{return 'all'}}
 const playModeLabel={all:'🔁 Lặp cả danh sách',one:'🔂 Lặp bài này',once:'➡️ Phát hết rồi dừng'};
 function queueItems(source){
-    const list=source==='folder'?folderMedia:mediaList;
+    const list=source==='folder'?folderMedia.filter(m=>!savedCopy(m)):mediaList;
     return list.filter(m=>(mediaFilter==='all'||m.kind===mediaFilter)&&MediaCore.matches(m.name,mediaQuery));
 }
 const savedCopy=m=>mediaList.find(x=>x.name===m.file&&x.size===m.size)||null;

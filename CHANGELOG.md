@@ -1,4 +1,7 @@
 # Nhật ký phiên bản
+## 1.2.1 — 25/12/2026
+- Video của nhà Minn: video đã “Lưu máy” không còn lặp lại trong danh sách này nữa, chỉ nằm ở mục “Trên máy · nghe offline”. Lưu hết thì danh sách báo “Tất cả video đã lưu về máy”.
+- Khi không có mạng, danh sách video của nhà Minn vẫn hiện (dùng danh sách đã nhớ), video chưa lưu được làm mờ và ghi cần mạng.
 ## 1.2.0 — 25/12/2026
 - Album kỷ niệm trình bày ấm áp hơn: ảnh bìa lấy từ ảnh mới nhất, ảnh trong khung kiểu polaroid, tiêu đề nhóm có biểu tượng.
 - Đặt "Khoảnh khắc" (tên nhóm ảnh như Đêm giao thừa, Gói bánh chưng, Đi chùa đầu năm…) khi thêm ảnh/video, đổi được khi xem từng ảnh. Xem album "Theo ngày" hoặc "Theo khoảnh khắc".
