@@ -40,3 +40,7 @@
 .yt-play{display:grid;place-items:center;background:#c4302b!important;color:#fff!important;text-decoration:none}
 @media(min-width:700px){.yt-add{grid-template-columns:2fr 1.3fr auto}}
 .media-row.needs-net{opacity:.55}.folder-offline-note{font-size:13px;margin-bottom:8px}
+.media-banner .media-file-label{white-space:nowrap}
+.folder-media .media-row-info strong{overflow-wrap:anywhere}
+.media-empty-player{padding:18px 14px!important;min-height:0!important}
+.media-empty-player span{font-size:28px!important}

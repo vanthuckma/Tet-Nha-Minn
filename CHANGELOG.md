@@ -1,4 +1,9 @@
 # Nhật ký phiên bản
+## 1.2.4 — 25/12/2026
+- Review toàn bộ 17 trang ở 4 khổ màn hình (360, 390, 768, 1280 px): không tràn ngang, không ảnh hỏng, không lỗi JS.
+- Trang chủ: tiêu đề hai thẻ “Hái lộc, mở lì xì” / “Gửi lời yêu thương” không còn ngắt chữ lẻ trên điện thoại.
+- Nhạc & video xuân: bỏ nút “Xem” trùng với nút ▶ để tên video rộng hơn; khung “Đang phát” gọn khi chưa phát; lời nhắc rõ hơn khi thư viện trống hoặc tìm không thấy.
+- Góc gia đình: bỏ thẻ “Album kỷ niệm” trùng lặp, thay bằng lối tắt tới Album kỷ niệm và Sổ thơ & lời chúc.
 ## 1.2.3 — Bản bắt đầu sử dụng (25/12/2026)
 - Chốt Ver 1.2.3 để cả nhà bắt đầu dùng, gồm mọi thay đổi của 1.1.0 → 1.2.1 bên dưới. Máy đang cài bản cũ tự cập nhật lên 1.2.3, giữ nguyên dữ liệu, album, nhạc/video đã lưu. Các lần chạy update.bat sau đó tăng tiếp 1.2.4, 1.2.5…
 ## 1.2.1 — 25/12/2026

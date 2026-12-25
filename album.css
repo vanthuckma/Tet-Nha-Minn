@@ -90,3 +90,4 @@
 }
 @media(max-width:600px){.album-moment-field{flex-basis:100%}.album-top .album-add{flex:1 1 100%;text-align:center}}
 .album-day .album-day-icon{font:20px/1 system-ui,sans-serif;padding:0;border-radius:50%;background:#fbe6c8;color:inherit}
+.family-links{margin-top:14px}
