@@ -2,7 +2,7 @@
    Increment VERSION on every release, even a CSS-only change. */
 (function(root){
     'use strict';
-    const VERSION='1.2.1';
+    const VERSION='1.2.3';
     const FILES=Object.freeze([
       './index.html','./style.css','./data.js','./app.js','./state-core.js',
       './release.js','./pwa.js','./lucky.js','./lucky-core.js','./lucky.css',

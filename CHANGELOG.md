@@ -1,4 +1,6 @@
 # Nhật ký phiên bản
+## 1.2.3 — Bản bắt đầu sử dụng (25/12/2026)
+- Chốt Ver 1.2.3 để cả nhà bắt đầu dùng, gồm mọi thay đổi của 1.1.0 → 1.2.1 bên dưới. Máy đang cài bản cũ tự cập nhật lên 1.2.3, giữ nguyên dữ liệu, album, nhạc/video đã lưu. Các lần chạy update.bat sau đó tăng tiếp 1.2.4, 1.2.5…
 ## 1.2.1 — 25/12/2026
 - Video của nhà Minn: video đã “Lưu máy” không còn lặp lại trong danh sách này nữa, chỉ nằm ở mục “Trên máy · nghe offline”. Lưu hết thì danh sách báo “Tất cả video đã lưu về máy”.
 - Khi không có mạng, danh sách video của nhà Minn vẫn hiện (dùng danh sách đã nhớ), video chưa lưu được làm mờ và ghi cần mạng.
