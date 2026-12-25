@@ -1,18 +1,18 @@
 (function(root){
     'use strict';
-    const MAX_COUNT=15, MAX_FILE=100*1024*1024, MAX_TOTAL=300*1024*1024;
+    const MAX_COUNT=200, MAX_FILE=400*1024*1024, MAX_TOTAL=3*1024*1024*1024;
     function kind(file){
         if(!file||typeof file.name!=='string'||!Number.isFinite(file.size)||file.size<=0)return null;
         const ext=file.name.toLowerCase().split('.').pop();
         if(['mp4','m4v','mov','webm'].includes(ext))return 'video';
-        if(['mp3','m4a','aac','wav','ogg','flac'].includes(ext))return 'audio';
+        if(['mp3','m4a','aac','wav','ogg','flac','opus','aiff','aif'].includes(ext))return 'audio';
         return null;
     }
     function check(file,items){
         if(!kind(file))return 'Chỉ hỗ trợ MP4, M4V, MOV, WebM và các tệp âm thanh phổ biến.';
-        if(file.size>MAX_FILE)return 'Tệp vượt quá 100 MB.';
-        if(items.length>=MAX_COUNT)return 'Thư viện tối đa 15 tệp.';
-        if(items.reduce((n,m)=>n+m.size,0)+file.size>MAX_TOTAL)return 'Thư viện tối đa 300 MB.';
+        if(file.size>MAX_FILE)return 'Tệp vượt quá 400 MB.';
+        if(items.length>=MAX_COUNT)return 'Thư viện tối đa '+MAX_COUNT+' tệp.';
+        if(items.reduce((n,m)=>n+m.size,0)+file.size>MAX_TOTAL)return 'Thư viện tối đa 3 GB.';
         if(items.some(m=>m.name===file.name&&m.size===file.size))return 'Tệp này đã có trong thư viện.';
         return '';
     }

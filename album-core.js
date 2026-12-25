@@ -1,4 +1,4 @@
-/* Album kỷ niệm: pure helpers (limits, resize maths, metadata). No I/O. */
+/* Album kỷ niệm: pure helpers (limits, resize maths, metadata, Tết day labels). No I/O. */
 (function(root, factory){
     const api=factory();
     if(typeof module==='object'&&module.exports)module.exports=api;
@@ -8,7 +8,8 @@
     const MAX_PHOTOS=500;
     const FULL=1600, THUMB=360;
     const MAX_FILE=40*1024*1024;
-    const CAPTION=120;
+    const MAX_VIDEO=400*1024*1024;
+    const CAPTION=500;
     // Scale (w,h) so the longer side is at most `max`, never upscaling.
     function fit(w,h,max){
         w=Number(w);h=Number(h);
@@ -16,12 +17,16 @@
         const r=Math.min(1,max/Math.max(w,h));
         return {w:Math.max(1,Math.round(w*r)),h:Math.max(1,Math.round(h*r))};
     }
-    const caption=v=>typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,CAPTION):'';
+    // Ghi chú kỷ niệm: giữ xuống dòng (tối đa 2 dòng trống liền nhau), gọn khoảng trắng.
+    const caption=v=>typeof v==='string'?v.replace(/\r\n?/g,'\n').split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim()).join('\n').replace(/\n{3,}/g,'\n\n').trim().slice(0,CAPTION):'';
+    const VIDEO_EXT=/\.(mp4|m4v|mov|webm|3gp)$/;
+    const isVideo=file=>String(file?.type||'').startsWith('video/')||VIDEO_EXT.test(String(file?.name||'').toLowerCase());
     function accept(file){
         if(!file||typeof file!=='object')return 'Không đọc được tệp.';
         const type=String(file.type||'');
         const name=String(file.name||'').toLowerCase();
-        if(!type.startsWith('image/')&&!/\.(jpe?g|png|heic|heif|webp|gif)$/.test(name))return 'Chỉ thêm được ảnh.';
+        if(isVideo(file))return file.size>MAX_VIDEO?'Video quá lớn (tối đa 400 MB).':'';
+        if(!type.startsWith('image/')&&!/\.(jpe?g|png|heic|heif|webp|gif)$/.test(name))return 'Chỉ thêm được ảnh hoặc video.';
         if(file.size>MAX_FILE)return 'Ảnh quá lớn (tối đa 40 MB).';
         return '';
     }
@@ -30,6 +35,7 @@
     function makeRecord(input,now=Date.now()){
         const taken=Number(input?.takenAt);
         return {id:'p'+now.toString(36)+Math.random().toString(36).slice(2,7),
+            type:input?.type==='video'?'video':'photo',duration:Number(input?.duration)>0?Number(input.duration):0,
             caption:caption(input?.caption),
             takenAt:Number.isFinite(taken)&&taken>0?taken:now,addedAt:now,
             w:Number(input?.w)||0,h:Number(input?.h)||0};
@@ -46,5 +52,30 @@
         const b=Number(bytes)||0;
         return b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
     }
-    return {MAX_PHOTOS,FULL,THUMB,MAX_FILE,CAPTION,fit,caption,accept,room,makeRecord,sort,dateLabel,sizeLabel};
+    // Mùng 1 Tết theo năm dương lịch [tháng (0-11), ngày, số ngày tháng Chạp trước đó nếu đã biết].
+    const TET={2025:[0,29,0],2026:[1,17,0],2027:[1,6,29],2028:[0,26,0],2029:[1,13,0],2030:[1,3,0]};
+    function tetLabel(ms){
+        const d=new Date(Number(ms));if(isNaN(d))return '';
+        const t=TET[d.getFullYear()];if(!t)return '';
+        const day=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(d.getFullYear(),t[0],t[1]))/86400000);
+        if(day>=0&&day<10)return 'Mùng '+(day+1)+' Tết';
+        if(day===-1)return t[2]?'Tất niên · '+t[2]+' tháng Chạp':'Tất niên';
+        if(t[2]&&day<-1&&day>=-7)return (t[2]+day+1)+' tháng Chạp';
+        if(day===14)return 'Rằm tháng Giêng';
+        return '';
+    }
+    const dayKey=ms=>{const d=new Date(Number(ms));return isNaN(d)?'':d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+    // Nhóm theo ngày (đã sắp xếp mới nhất trước); nhãn ưu tiên ngày Tết.
+    function groupByDay(list){
+        const out=[];
+        for(const p of list){
+            const k=dayKey(p.takenAt);
+            let g=out[out.length-1];
+            if(!g||g.key!==k){const tl=tetLabel(p.takenAt);g={key:k,label:(tl?tl+' · ':'')+dateLabel(p.takenAt),items:[]};out.push(g)}
+            g.items.push(p);
+        }
+        return out;
+    }
+    function durationLabel(s){s=Math.round(Number(s)||0);if(!s)return '';return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+    return {MAX_PHOTOS,FULL,THUMB,MAX_FILE,MAX_VIDEO,CAPTION,fit,caption,isVideo,accept,room,makeRecord,sort,dateLabel,sizeLabel,tetLabel,groupByDay,durationLabel};
 });

@@ -1,0 +1,20 @@
+/* Sổ thơ & lời chúc */
+.notes-split{align-items:start}
+.notes-split>*{min-width:0}
+.notes-editor .field input,.notes-editor .field select{width:100%;min-width:0}
+.notes-form-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.notes-editor textarea#note-body{width:100%;min-height:260px;line-height:1.7;font-size:16px;resize:vertical;font-family:inherit;white-space:pre-wrap}
+.notes-count{text-align:right;font-size:12px;color:var(--muted,#8a6d55);margin-top:4px}
+.notes-list{display:grid;gap:10px;margin-top:12px}
+.note-card{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fffaf1;border:1px solid #efdcc2;border-radius:14px;padding:12px 14px;cursor:pointer;color:inherit;font:inherit}
+.note-card:hover{border-color:#d9a75d;background:#fff6e4}
+.note-icon{font-size:24px;line-height:1.1}
+.note-main{display:grid;gap:3px;min-width:0}
+.note-main b{font-size:16px;color:var(--red);overflow-wrap:anywhere}
+.note-main small{color:#9a7a5c;font-size:12px}
+.note-excerpt{font-size:14px;color:#5a4334;overflow-wrap:anywhere}
+.note-read h3{font-size:22px;color:var(--red);margin:0 0 4px;text-align:center}
+.note-by{text-align:center;color:#9a7a5c;font-style:italic;margin:0 0 12px}
+.note-body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:17px;background:#fffaf1;border:1px solid #f0dfc6;border-radius:12px;padding:16px;max-height:58vh;overflow:auto}
+.note-actions{margin-top:14px;flex-wrap:wrap;gap:8px}
+@media (max-width:520px){.notes-form-row{grid-template-columns:1fr}.notes-editor textarea#note-body{min-height:220px}}

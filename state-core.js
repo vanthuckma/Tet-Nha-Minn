@@ -33,12 +33,14 @@
         if(Array.isArray(raw.tasks))out.tasks=array(raw.tasks,taskOK,60).map((t,i)=>({id:text(t.id,80)||'task-'+i,text:text(t.text,100),done:t.done}));
         out.album=array(raw.album,isPhoto,12);
         out.fortunes=array(raw.fortunes,f=>Array.isArray(f)&&f.length===2&&f.every(v=>typeof v==='string'),40).map(f=>[text(f[0],80),text(f[1],300)]);
-        out.favorites=array(raw.favorites,x=>typeof x==='string'&&x.trim(),60).map(x=>text(x,480));
+        out.favorites=array(raw.favorites,x=>typeof x==='string'&&x.trim(),60).map(x=>text(x,1200));
         out.decor=array(raw.decor,x=>ornamentSet.includes(x),20);
         const svc=typeof SumVayCore!=='undefined'?SumVayCore:(typeof require==='function'?require('./sumvay-core.js'):null);
         out.members=svc?svc.normalizeMembers(raw.members):[];
         const tc=typeof ThoCore!=='undefined'?ThoCore:(typeof require==='function'?require('./tho-core.js'):null);
         if(tc)out.tho=tc.normalize(raw.tho,(base.tho&&Array.isArray(base.tho.tasks)?base.tho.tasks:[]).map(t=>t.text));
+        const nc=typeof NotesCore!=='undefined'?NotesCore:(typeof require==='function'?require('./notes-core.js'):null);
+        out.notes=nc?nc.normalize(raw.notes):[];
         return out;
     }
     function validBackup(raw,L){
@@ -51,7 +53,7 @@
         const cat=Object.prototype.hasOwnProperty.call(wishes,raw.cat)?raw.cat:defaults.cat;
         const index=Number.isInteger(raw.index)&&raw.index>=0&&raw.index<wishes[cat].length?raw.index:0;
         return {cat,index,recipient:text(raw.recipient,60),sender:text(raw.sender,60),
-            message:typeof raw.message==='string'?text(raw.message,480):wishes[cat][index],
+            message:typeof raw.message==='string'?text(raw.message,1200):wishes[cat][index],
             theme:themes.includes(raw.theme)?raw.theme:defaults.theme,
             heading:typeof raw.heading==='string'?text(raw.heading,48):defaults.heading};
     }

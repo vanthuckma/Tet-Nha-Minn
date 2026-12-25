@@ -28,32 +28,34 @@ async function mediaTransaction(mode,operation){
     });
 }
 function mediaScreen(){
-    return head('Nhạc & video xuân','Mang những giai điệu và khoảnh khắc Tết yêu thích của gia đình vào ứng dụng.')+
-    `<section class="panel media-banner"><div><span class="eyebrow">Thư viện của nhà mình</span><h2>Xuân rộn ràng</h2><p>Thêm nhạc MP3, M4A hoặc video MP4 từ thiết bị. Không cần Internet để phát tệp đã lưu.</p><label class="btn media-file-label" for="media-input">+ Thêm nhạc hoặc video</label><input class="media-file" id="media-input" type="file" multiple accept="audio/*,video/mp4,video/x-m4v,video/quicktime,video/webm,.mp4,.m4v,.mov,.webm,.mp3,.m4a,.wav,.aac,.ogg,.flac"></div><img src="./assets/card-mai.webp" alt=""></section>
-    <section class="panel media-player-panel" id="media-player-panel"><h2>Đang phát</h2><div id="media-player"><div class="media-empty-player"><span>♫</span><p>Chọn một bài hát hoặc video ở thư viện bên dưới.</p></div></div></section>
-    <section class="panel folder-media"><div class="row between"><h2>🎬 Video của nhà Minn</h2><span class="muted" id="folder-usage"></span></div>
-    <div id="folder-list" aria-live="polite"><p class="muted">Đang tải danh sách…</p></div>
-    <p class="muted media-note">Video được đặt sẵn trong thư mục <b>videos</b> của app. Xem trực tuyến khi có mạng; bấm “Lưu máy” để xem cả khi offline.</p></section>
-    <section class="panel"><div class="row between"><h2>Thư viện của bạn</h2><span class="muted" id="media-usage">Đang tải…</span></div>
+    return head('Nhạc & video xuân','Nghe nhạc, xem video Tết của gia đình. Nhạc và video đã lưu trên máy phát được cả khi không có mạng.')+
+    `<section class="panel media-banner"><div><span class="eyebrow">Nghe không cần mạng</span><h2>Xuân rộn ràng</h2><p>Chọn nhạc (MP3, M4A…) hoặc video MP4 có trong máy, kể cả trong ứng dụng Tệp của iPhone. Tệp được chép vào app một lần, sau đó nghe mọi lúc không cần Internet.</p><label class="btn media-file-label" for="media-input">+ Thêm nhạc hoặc video từ máy</label><input class="media-file" id="media-input" type="file" multiple accept="audio/*,video/mp4,video/x-m4v,video/quicktime,video/webm,.mp4,.m4v,.mov,.webm,.mp3,.m4a,.wav,.aac,.ogg,.flac,.opus,.aiff"></div><img src="./assets/card-mai.webp" alt=""></section>
+    <section class="panel media-player-panel" id="media-player-panel"><h2>Đang phát</h2><div id="media-player"><div class="media-empty-player"><span>♫</span><p>Chọn một bài hát hoặc video ở danh sách bên dưới.</p></div></div></section>
+    <section class="panel"><div class="row between"><h2>🎵 Trên máy · nghe offline</h2><span class="muted" id="media-usage">Đang tải…</span></div>
     ${tabs([['all','Tất cả'],['audio','Nhạc'],['video','Video']],mediaFilter,'media-filter')}
     <div id="media-list" role="status" aria-live="polite"><p class="muted">Đang đọc thư viện…</p></div>
-    <p class="muted media-note">Tối đa 15 tệp, 100 MB/tệp, tổng 300 MB. Tệp được lưu cục bộ nếu trình duyệt cho phép. Không tải lên máy chủ. Bản sao lưu JSON không chứa nhạc/video; giữ bản gốc trên máy.</p></section>`;
+    <p class="muted media-note">Tối đa ${MediaCore.MAX_COUNT} tệp, 400 MB mỗi tệp. Tệp chỉ lưu trong app trên máy này, không tải lên mạng. Nhạc mua trong Apple Music có bản quyền nên không thêm được; hãy dùng tệp nhạc thường (MP3, M4A). Bản sao lưu JSON không chứa nhạc/video.</p></section>
+    <section class="panel folder-media"><div class="row between"><h2>🎬 Video của nhà Minn</h2><span class="muted" id="folder-usage"></span></div>
+    <div id="folder-list" aria-live="polite"><p class="muted">Đang tải danh sách…</p></div>
+    <div class="row" id="folder-save-all-row" hidden style="margin-top:10px"><button class="btn outline small" data-action="media-folder-save-all">↓ Lưu tất cả về máy để xem offline</button></div>
+    <p class="muted media-note">Video được đặt sẵn trong thư mục <b>videos</b> của app. Khi có mạng xem trực tuyến; bấm “Lưu máy” để xem cả khi không có mạng (video đã lưu tự phát từ máy).</p></section>`;
 }
 function mediaBytes(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB'}
 function renderMediaList(){
     const el=document.querySelector('#media-list');if(!el)return;
     const all=mediaList;
     const filtered=all.filter(m=>mediaFilter==='all'||m.kind===mediaFilter);
-    document.querySelector('#media-usage').textContent=all.length+'/15 tệp · '+mediaBytes(all.reduce((n,m)=>n+m.size,0));
+    document.querySelector('#media-usage').textContent=all.length+' tệp · '+mediaBytes(all.reduce((n,m)=>n+m.size,0));
     el.innerHTML=filtered.length?filtered.map(m=>`<article class="media-row"><button class="media-play" data-action="media-play" data-value="${esc(m.id)}" aria-label="Phát ${esc(m.name)}">${m.kind==='video'?'▶':'♫'}</button><div class="media-row-info"><strong>${esc(m.name)}</strong><small>${m.kind==='video'?'Video':'Nhạc'} · ${mediaBytes(m.size)} · ${m.session?'Chỉ phiên này':'Đã lưu'}</small></div><button class="btn secondary small" data-action="media-play" data-value="${esc(m.id)}">Mở</button><button class="media-remove" data-action="media-delete" data-value="${esc(m.id)}" aria-label="Xóa ${esc(m.name)}">×</button></article>`).join(''):'<p class="empty">Chưa có tệp trong mục này.</p>';
 }
 function renderFolderList(){
     const el=document.querySelector('#folder-list');if(!el)return;
+    const all=document.querySelector('#folder-save-all-row');if(all)all.hidden=!(folderLoaded===true&&folderMedia.filter(m=>!savedCopy(m)).length>1);
     const items=folderMedia.filter(m=>mediaFilter==='all'||m.kind===mediaFilter);
     const usage=document.querySelector('#folder-usage');if(usage)usage.textContent=folderMedia.length?folderMedia.length+' tệp':'';
     if(!folderLoaded){el.innerHTML='<p class="muted">Đang tải danh sách…</p>';return}
     if(folderLoaded==='offline'){el.innerHTML='<p class="empty">Cần kết nối mạng để xem danh sách video của nhà Minn. Video đã “Lưu máy” nằm ở Thư viện của bạn bên dưới.</p>';return}
-    el.innerHTML=items.length?items.map(m=>`<article class="media-row"><button class="media-play" data-action="media-folder-play" data-value="${esc(m.id)}" aria-label="Phát ${esc(m.name)}">${m.kind==='video'?'▶':'♫'}</button><div class="media-row-info"><strong>${esc(m.name)}</strong><small>${m.kind==='video'?'Video':'Nhạc'}${m.size?' · '+mediaBytes(m.size):''} · Trực tuyến${mediaList.some(x=>x.name===m.file&&x.size===m.size)?' · Đã lưu máy':''}</small></div><button class="btn secondary small" data-action="media-folder-play" data-value="${esc(m.id)}">Xem</button><button class="btn outline small" data-action="media-folder-save" data-value="${esc(m.id)}" aria-label="Lưu ${esc(m.name)} vào máy">↓ Lưu máy</button></article>`).join(''):
+    el.innerHTML=items.length?items.map(m=>`<article class="media-row"><button class="media-play" data-action="media-folder-play" data-value="${esc(m.id)}" aria-label="Phát ${esc(m.name)}">${m.kind==='video'?'▶':'♫'}</button><div class="media-row-info"><strong>${esc(m.name)}</strong><small>${m.kind==='video'?'Video':'Nhạc'}${m.size?' · '+mediaBytes(m.size):''} · ${savedCopy(m)?'✓ Đã lưu máy, xem offline':navigator.onLine===false?'Cần mạng':'Trực tuyến'}</small></div><button class="btn secondary small" data-action="media-folder-play" data-value="${esc(m.id)}">Xem</button>${savedCopy(m)?'':`<button class="btn outline small" data-action="media-folder-save" data-value="${esc(m.id)}" aria-label="Lưu ${esc(m.name)} vào máy">↓ Lưu máy</button>`}</article>`).join(''):
         '<p class="empty">'+(folderMedia.length?'Không có tệp trong mục này.':'Chưa có video nào trong thư mục videos.')+'</p>';
 }
 async function loadFolderMedia(){
@@ -72,9 +74,13 @@ function queueItems(source){
     const list=source==='folder'?folderMedia:mediaList;
     return list.filter(m=>mediaFilter==='all'||m.kind===mediaFilter);
 }
+const savedCopy=m=>mediaList.find(x=>x.name===m.file&&x.size===m.size)||null;
 function queueItem(i){
     const list=mediaQueue.source==='folder'?folderMedia:mediaList;
-    return list.find(m=>m.id===mediaQueue.ids[i])||null;
+    const item=list.find(m=>m.id===mediaQueue.ids[i])||null;
+    // Video của nhà Minn đã "Lưu máy": phát từ bản trên máy, không cần mạng.
+    if(item&&mediaQueue.source==='folder'){const s=savedCopy(item);if(s)return {...item,blob:s.blob}}
+    return item;
 }
 function openFolderItem(item){startQueue('folder',item)}
 function openMediaItem(item){startQueue('library',item)}
@@ -172,7 +178,7 @@ function mediaEnded(){
 async function saveFolderItem(item){
     if(!item)return;
     if(mediaBusy)return toast('Đang lưu tệp. Vui lòng đợi.');
-    if(item.size>MediaCore.MAX_FILE)return toast('Tệp lớn hơn 100 MB nên chỉ xem trực tuyến.');
+    if(item.size>MediaCore.MAX_FILE)return toast('Tệp lớn hơn 400 MB nên chỉ xem trực tuyến.');
     toast('Đang tải “'+item.name+'” về máy…');
     try{
         const res=await fetch(item.url);if(!res.ok)throw Error(res.status);
@@ -233,6 +239,14 @@ async function mediaAction(action,element){
             renderMediaList();renderFolderList();break;
         case 'media-folder-play':openFolderItem(folderMedia.find(m=>m.id===id));break;
         case 'media-folder-save':await saveFolderItem(folderMedia.find(m=>m.id===id));break;
+        case 'media-folder-save-all':{
+            const todo=folderMedia.filter(m=>!savedCopy(m));
+            if(!todo.length)return toast('Tất cả video đã được lưu trên máy.');
+            const mb=Math.round(todo.reduce((n,m)=>n+(m.size||0),0)/1048576);
+            if(!confirm('Tải '+todo.length+' video (khoảng '+mb+' MB) về máy để xem không cần mạng? Nên dùng Wi-Fi.'))return;
+            for(const item of todo){if(route!=='music')break;await saveFolderItem(item)}
+            break;
+        }
         case 'media-play':openMediaItem(mediaList.find(m=>m.id===id));break;
         case 'media-next':case 'media-prev':{
             const len=mediaQueue.ids.length;if(len<2)return;

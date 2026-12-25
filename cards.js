@@ -28,7 +28,7 @@ function cardScreen() {
             <div class="field"><label for="wish-template">Chọn mẫu lời chúc</label><select id="wish-template">${D.wishes[wish.cat].map((m,i)=>`<option value="${i}" ${i===wish.index?"selected":""}>${i+1}. ${esc(m.split("\n")[0].slice(0,82))}${m.length>82?"…":""}</option>`).join("")}</select></div><div class="row between"><span class="muted">Mẫu lời chúc ${wish.index+1}/${D.wishes[wish.cat].length}</span>${btn('next-wish','↻ Lời chúc khác','secondary small')}</div>
             <div class="field"><label for="card-heading">Tiêu đề thiệp</label><input id="card-heading" maxlength="48" value="${esc(wish.heading)}" placeholder="Chúc mừng năm mới"></div>
             <div class="field"><label for="recipient">Tên người nhận</label><input id="recipient" maxlength="60" value="${esc(wish.recipient)}" placeholder="Ví dụ: Ông bà"></div>
-            <div class="field"><label for="message">Lời chúc</label><textarea id="message" rows="5" maxlength="480">${esc(wish.message)}</textarea></div>
+            <div class="field"><label for="message">Lời chúc</label><textarea id="message" rows="7" maxlength="1200" aria-describedby="message-count">${esc(wish.message)}</textarea></div>
             <div class="field"><label for="sender">Người gửi</label><input id="sender" maxlength="60" value="${esc(wish.sender)}" placeholder="Ví dụ: Gia đình con"></div>
             <div class="row">${btn('copy-wish','Sao chép lời chúc','secondary')}${btn('save-wish','♡ Lưu lời chúc','outline')}</div>
             ${btn('view-card','Xem thiệp & gửi ↓','card-jump')}

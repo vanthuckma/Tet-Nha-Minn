@@ -1,8 +1,8 @@
 'use strict';
-/* Album kỷ niệm: ảnh gia đình thêm từ điện thoại, lưu trong IndexedDB trên máy (xem được khi offline). */
+/* Album kỷ niệm: ảnh và video gia đình thêm từ điện thoại, lưu trong IndexedDB trên máy (xem được khi offline). */
 const AC=window.AlbumCore;
 const albumDbName='tet-nha-minn-album-'+location.pathname.replace(/index\.html$/,'');
-let albumDbPromise=null, albumItems=[], albumLoaded=false, albumBusy=false, albumUrls=[], albumViewIndex=-1, albumViewUrl=null, albumMigrated=false;
+let albumDbPromise=null, albumItems=[], albumLoaded=false, albumBusy=false, albumUrls=[], albumViewIndex=-1, albumViewUrl=null, albumMigrated=false, albumFilter='all', albumView=[];
 
 function openAlbumDB(){
     if(albumDbPromise)return albumDbPromise;
@@ -31,15 +31,15 @@ async function albumTx(mode,operation){
 async function albumAll(){return AC.sort(await albumTx('readonly',s=>s.getAll())||[])}
 
 function albumScreen(){
-    return head('Album kỷ niệm','Thêm ảnh từ điện thoại để lưu lại khoảnh khắc Tết của cả nhà. Ảnh lưu ngay trên máy và xem được cả khi không có mạng.')+
+    return head('Album kỷ niệm','Lưu lại từng khoảnh khắc Tết của cả nhà bằng ảnh và video từ điện thoại. Mọi thứ nằm ngay trên máy và xem được cả khi không có mạng.')+
     `<section class="panel album-top">
-        <div><h2>📷 Ảnh của nhà Minn</h2><p class="muted" id="album-usage">Đang mở album…</p></div>
-        <label class="btn album-add" for="album-files">+ Thêm ảnh</label>
-        <input id="album-files" class="album-file" type="file" accept="image/*" multiple>
+        <div><h2>📷 Khoảnh khắc nhà Minn</h2><p class="muted" id="album-usage">Đang mở album…</p></div>
+        <label class="btn album-add" for="album-files">+ Thêm ảnh / video</label>
+        <input id="album-files" class="album-file" type="file" accept="image/*,video/*" multiple>
         <p class="album-progress" id="album-progress" role="status" aria-live="polite"></p>
     </section>
-    <section class="panel"><div id="album-grid" class="album-wall" aria-live="polite"><p class="muted">Đang tải ảnh…</p></div></section>
-    <div class="notice album-note">Ảnh không gửi lên mạng, chỉ lưu trong app trên máy này (tối đa ${AC.MAX_PHOTOS} ảnh, mỗi ảnh được thu gọn còn khoảng 0,3 MB). Nếu xóa app khỏi màn hình chính hoặc xóa dữ liệu Safari thì ảnh trong app sẽ mất, nên hãy giữ ảnh gốc trong ứng dụng Ảnh. Bản sao lưu JSON không chứa ảnh.</div>`;
+    <section class="panel">${tabs([['all','Tất cả'],['photo','Ảnh'],['video','Video']],albumFilter,'album-filter')}<div id="album-grid" aria-live="polite"><p class="muted">Đang tải…</p></div></section>
+    <div class="notice album-note">Ảnh và video không gửi lên mạng, chỉ lưu trong app trên máy này (tối đa ${AC.MAX_PHOTOS} mục; ảnh được thu gọn còn khoảng 0,3 MB, video giữ nguyên, tối đa 400 MB mỗi video). Album tự chia theo ngày, ngày Tết ghi rõ Mùng 1, Mùng 2… Mỗi ảnh/video viết được ghi chú kỷ niệm. Nếu xóa app khỏi màn hình chính hoặc xóa dữ liệu Safari thì album trong app sẽ mất, nên hãy giữ bản gốc trong ứng dụng Ảnh. Bản sao lưu JSON không chứa ảnh/video.</div>`;
 }
 function albumRevoke(){albumUrls.forEach(u=>URL.revokeObjectURL(u));albumUrls=[]}
 function albumThumbUrl(item){const u=URL.createObjectURL(item.thumb||item.blob);albumUrls.push(u);return u}
@@ -59,13 +59,19 @@ function renderAlbumGrid(){
     const grid=document.querySelector('#album-grid');
     const usage=document.querySelector('#album-usage');
     if(usage){
-        const bytes=albumItems.reduce((a,p)=>a+(p.blob?.size||0)+(p.thumb?.size||0),0);
-        usage.textContent=albumItems.length?albumItems.length+' ảnh · '+AC.sizeLabel(bytes)+' trên máy':'Chưa có ảnh nào.';
+        const bytes=albumItems.reduce((n,p)=>n+(p.blob?.size||0)+(p.thumb?.size||0),0);
+        const vids=albumItems.filter(p=>p.type==='video').length,photos=albumItems.length-vids;
+        usage.textContent=albumItems.length?[photos?photos+' ảnh':'',vids?vids+' video':''].filter(Boolean).join(' · ')+' · '+AC.sizeLabel(bytes)+' trên máy':'Chưa có kỷ niệm nào.';
     }
     if(!grid)return;
     albumRevoke();
-    grid.innerHTML=albumItems.length?albumItems.map((p,i)=>`<button class="album-tile" data-action="album-open" data-id="${i}" aria-label="Xem ảnh ${i+1}${p.caption?': '+esc(p.caption):''}"><img src="${albumThumbUrl(p)}" alt="" loading="lazy"><span class="album-tile-cap">${p.caption?esc(p.caption):AC.dateLabel(p.takenAt)}</span></button>`).join('')
-        :'<div class="album-empty"><span>🌸</span><p>Album đang chờ kỷ niệm đầu tiên.<br>Bấm “+ Thêm ảnh” để chọn ảnh từ điện thoại.</p></div>';
+    albumView=albumItems.filter(p=>albumFilter==='all'||(albumFilter==='video')===(p.type==='video'));
+    if(!albumView.length){
+        grid.innerHTML=albumItems.length?'<p class="empty">Chưa có mục nào ở đây.</p>':'<div class="album-empty"><span>🌸</span><p>Album đang chờ kỷ niệm đầu tiên.<br>Bấm “+ Thêm ảnh / video” để chọn từ điện thoại.</p></div>';
+        return;
+    }
+    let i=0;
+    grid.innerHTML=AC.groupByDay(albumView).map(day=>`<h3 class="album-day">${esc(day.label)}<span>${day.items.length}</span></h3><div class="album-wall">${day.items.map(p=>{const k=i++;const cap=(p.caption||'').split('\n')[0];return `<button class="album-tile${p.type==='video'?' is-video':''}" data-action="album-open" data-id="${k}" aria-label="Xem ${p.type==='video'?'video':'ảnh'} ${k+1}${cap?': '+esc(cap):''}">${p.thumb||p.type!=='video'?`<img src="${albumThumbUrl(p)}" alt="" loading="lazy">`:'<span class="album-video-ph">🎬</span>'}${p.type==='video'?`<span class="album-play">▶${p.duration?' '+AC.durationLabel(p.duration):''}</span>`:''}${cap?`<span class="album-tile-cap">${esc(cap)}</span>`:''}</button>`}).join('')}</div>`).join('');
 }
 // Load an image file into a canvas-ready element (HEIC is converted by iOS when picked).
 async function albumDecode(file){
@@ -79,6 +85,27 @@ function albumCanvasBlob(src,w,h,max,quality){
     const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,0,0,size.w,size.h);
     return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve({blob:b,...size}):reject(Error('Không nén được ảnh')),'image/jpeg',quality));
 }
+// Khung hình đại diện cho video (giây thứ 1) và thời lượng. Không đọc được thì vẫn lưu video, chỉ thiếu ảnh nhỏ.
+function albumVideoInfo(file){
+    return new Promise(resolve=>{
+        const url=URL.createObjectURL(file),v=document.createElement('video');
+        let done=false;
+        const finish=r=>{if(done)return;done=true;clearTimeout(timer);v.removeAttribute('src');v.load();URL.revokeObjectURL(url);resolve(r)};
+        const timer=setTimeout(()=>finish({duration:v.duration||0,thumb:null}),8000);
+        v.muted=true;v.playsInline=true;v.preload='auto';
+        v.addEventListener('loadedmetadata',()=>{try{v.currentTime=Math.min(1,(v.duration||2)/2)}catch{finish({duration:v.duration||0,thumb:null})}});
+        v.addEventListener('seeked',async()=>{
+            try{const t=await albumCanvasBlob(v,v.videoWidth,v.videoHeight,AC.THUMB,.78);finish({duration:v.duration||0,thumb:t.blob,w:v.videoWidth,h:v.videoHeight})}
+            catch{finish({duration:v.duration||0,thumb:null})}
+        });
+        v.addEventListener('error',()=>finish({duration:0,thumb:null}));
+        v.src=url;
+    });
+}
+async function albumRoomFor(bytes){
+    try{const e=await navigator.storage?.estimate?.();if(e&&e.quota&&e.usage+bytes>e.quota*.92)return false}catch{}
+    return true;
+}
 async function albumAddFiles(files){
     if(albumBusy)return toast('Đang thêm ảnh, chờ một chút nhé.');
     const list=[...files];if(!list.length)return;
@@ -89,12 +116,21 @@ async function albumAddFiles(files){
     try{
         if(!albumLoaded)albumItems=await albumAll();
         const n=AC.room(albumItems.length,list.length);
-        if(n<list.length)toast('Album tối đa '+AC.MAX_PHOTOS+' ảnh, chỉ thêm được '+n+' ảnh.');
+        if(n<list.length)toast('Album tối đa '+AC.MAX_PHOTOS+' mục, chỉ thêm được '+n+' mục.');
         for(let k=0;k<n;k++){
             const file=list[k];
-            if(progress)progress.textContent='Đang thêm ảnh '+(k+1)+'/'+n+'…';
-            if(AC.accept(file)){skipped++;continue}
+            if(progress)progress.textContent='Đang thêm '+(k+1)+'/'+n+'…';
+            const problem=AC.accept(file);
+            if(problem){skipped++;if(AC.isVideo(file))toast(file.name+': '+problem);continue}
             try{
+                if(AC.isVideo(file)){
+                    if(!(await albumRoomFor(file.size))){toast('Bộ nhớ dành cho app sắp đầy, không thêm được video “'+file.name+'”.');skipped++;continue}
+                    if(progress)progress.textContent='Đang lưu video '+(k+1)+'/'+n+'…';
+                    const info=await albumVideoInfo(file);
+                    const rec={...AC.makeRecord({type:'video',takenAt:file.lastModified,duration:info.duration,w:info.w,h:info.h}),blob:file.slice(0,file.size,file.type||'video/mp4'),thumb:info.thumb};
+                    await albumTx('readwrite',st=>st.put(rec));
+                    albumItems.push(rec);added++;continue;
+                }
                 const src=await albumDecode(file);
                 const w=src.naturalWidth||src.width,h=src.naturalHeight||src.height;
                 const full=await albumCanvasBlob(src,w,h,AC.FULL,.85);
@@ -108,8 +144,8 @@ async function albumAddFiles(files){
     }catch(error){console.warn(error);toast('Chưa mở được album trên máy này.')}
     finally{albumBusy=false}
     albumItems=AC.sort(albumItems);
-    if(progress)progress.textContent=added?'Đã thêm '+added+' ảnh'+(skipped?', bỏ qua '+skipped+' tệp không đọc được':'')+'.':skipped?'Không đọc được ảnh đã chọn. Hãy thử ảnh khác.':'';
-    if(added)toast('Đã lưu '+added+' ảnh vào Album kỷ niệm 📷');
+    if(progress)progress.textContent=added?'Đã thêm '+added+' kỷ niệm'+(skipped?', bỏ qua '+skipped+' tệp':'')+'.':skipped?'Không thêm được tệp đã chọn. Hãy thử tệp khác.':'';
+    if(added)toast('Đã lưu '+added+' kỷ niệm vào Album 📷');
     renderAlbumGrid();
 }
 // Ảnh cũ (tối đa 12 ảnh trong Góc gia đình, lưu ở LocalStorage) được chuyển sang album mới một lần.
@@ -126,25 +162,28 @@ async function albumMigrateLegacy(){
     save({...S,album:[]});
 }
 function albumOpen(i){
-    const p=albumItems[i];if(!p)return;
+    const p=albumView[i];if(!p)return;
     albumViewIndex=i;
     if(albumViewUrl)URL.revokeObjectURL(albumViewUrl);
     albumViewUrl=URL.createObjectURL(p.blob);
-    modal('Album kỷ niệm',`<div class="album-viewer">
-        <div class="album-stage" id="album-stage"><img src="${albumViewUrl}" alt="${esc(p.caption||'Ảnh kỷ niệm')}">
-        ${albumItems.length>1?`<button class="album-nav prev" data-action="album-step" data-value="-1" aria-label="Ảnh trước">‹</button><button class="album-nav next" data-action="album-step" data-value="1" aria-label="Ảnh sau">›</button>`:''}</div>
-        <div class="album-meta"><span>${i+1}/${albumItems.length}</span><span>${AC.dateLabel(p.takenAt)}</span></div>
-        <div class="field"><label for="album-caption">Ghi chú kỷ niệm</label><input id="album-caption" maxlength="${AC.CAPTION}" value="${esc(p.caption||'')}" placeholder="Ví dụ: Gói bánh chưng ở nhà nội" autocomplete="off"></div>
-        <div class="row album-actions">${btn('album-share','Lưu / chia sẻ','secondary small')}${btn('album-delete','Xóa ảnh','outline small danger')}</div>
+    const isV=p.type==='video',n=albumView.length,tl=AC.tetLabel(p.takenAt);
+    modal(isV?'Video kỷ niệm':'Ảnh kỷ niệm',`<div class="album-viewer">
+        <div class="album-stage" id="album-stage">${isV?`<video src="${albumViewUrl}" controls playsinline preload="metadata"></video>`:`<img src="${albumViewUrl}" alt="${esc((p.caption||'Ảnh kỷ niệm').split('\n')[0])}">`}
+        ${n>1?`<button class="album-nav prev" data-action="album-step" data-value="-1" aria-label="Trước">‹</button><button class="album-nav next" data-action="album-step" data-value="1" aria-label="Sau">›</button>`:''}</div>
+        <div class="album-meta"><span>${i+1}/${n}</span><span>${tl?esc(tl)+' · ':''}${AC.dateLabel(p.takenAt)}${isV&&p.duration?' · '+AC.durationLabel(p.duration):''}</span></div>
+        <div class="field"><label for="album-caption">Ghi chú kỷ niệm</label><textarea id="album-caption" rows="3" maxlength="${AC.CAPTION}" placeholder="Ví dụ: Cả nhà gói bánh chưng ở nhà nội, bé Na lần đầu tự buộc lạt">${esc(p.caption||'')}</textarea></div>
+        <div class="row album-actions">${btn('album-share','Lưu / chia sẻ','secondary small')}${btn('album-delete','Xóa','outline small danger')}</div>
     </div>`);
     const stage=document.querySelector('#album-stage');
     let x0=null;
-    stage?.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
-    stage?.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)albumStep(dx<0?1:-1)});
+    if(!isV){
+        stage?.addEventListener('touchstart',ev=>{x0=ev.touches[0].clientX},{passive:true});
+        stage?.addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>45)albumStep(dx<0?1:-1)});
+    }
 }
-function albumStep(d){if(albumItems.length<2)return;albumSaveCaption();albumOpen((albumViewIndex+d+albumItems.length)%albumItems.length)}
+function albumStep(d){const n=albumView.length;if(n<2)return;albumSaveCaption();albumOpen((albumViewIndex+d+n)%n)}
 async function albumSaveCaption(){
-    const input=document.querySelector('#album-caption'),p=albumItems[albumViewIndex];
+    const input=document.querySelector('#album-caption'),p=albumView[albumViewIndex];
     if(!input||!p)return;
     const c=AC.caption(input.value);
     if(c===(p.caption||''))return;
@@ -155,11 +194,16 @@ async function albumAction(a,e){
     switch(a){
     case 'album-open':albumOpen(Number(e.dataset.id));break;
     case 'album-step':albumStep(Number(e.dataset.value)||1);break;
+    case 'album-filter':albumFilter=['photo','video'].includes(e.dataset.value)?e.dataset.value:'all';
+        document.querySelectorAll('[data-action="album-filter"]').forEach(b=>{b.classList.toggle('active',b.dataset.value===albumFilter);b.setAttribute('aria-pressed',String(b.dataset.value===albumFilter))});
+        renderAlbumGrid();break;
     case 'album-share':{
-        const p=albumItems[albumViewIndex];if(!p)return;
+        const p=albumView[albumViewIndex];if(!p)return;
         await albumSaveCaption();
-        const name='TetNhaMinn-'+AC.dateLabel(p.takenAt).replace(/\//g,'-')+'-'+p.id.slice(-4)+'.jpg';
-        const file=new File([p.blob],name,{type:'image/jpeg'});
+        const type=p.blob.type||(p.type==='video'?'video/mp4':'image/jpeg');
+        const ext=p.type==='video'?(type.includes('quicktime')?'.mov':type.includes('webm')?'.webm':'.mp4'):'.jpg';
+        const name='TetNhaMinn-'+AC.dateLabel(p.takenAt).replace(/\//g,'-')+'-'+p.id.slice(-4)+ext;
+        const file=new File([p.blob],name,{type});
         try{
             if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Tết Nhà Minn',text:p.caption||''});return}
         }catch(error){if(error?.name==='AbortError')return}
@@ -167,12 +211,13 @@ async function albumAction(a,e){
         break;
     }
     case 'album-delete':{
-        const p=albumItems[albumViewIndex];if(!p)return;
-        if(!confirm('Xóa ảnh này khỏi album trong app? Ảnh gốc trong máy không bị ảnh hưởng.'))return;
-        try{await albumTx('readwrite',s=>s.delete(p.id))}catch{return toast('Chưa xóa được ảnh.')}
-        albumItems.splice(albumViewIndex,1);
+        const p=albumView[albumViewIndex];if(!p)return;
+        const what=p.type==='video'?'video':'ảnh';
+        if(!confirm('Xóa '+what+' này khỏi album trong app? Bản gốc trong máy không bị ảnh hưởng.'))return;
+        try{await albumTx('readwrite',s=>s.delete(p.id))}catch{return toast('Chưa xóa được '+what+'.')}
+        albumItems=albumItems.filter(x=>x.id!==p.id);
         document.querySelector('#dialog')?.close();
-        renderAlbumGrid();toast('Đã xóa ảnh');
+        renderAlbumGrid();toast('Đã xóa '+what);
         break;
     }
     case 'album-home':go('album');break;
@@ -188,10 +233,10 @@ async function fillHomeAlbum(){
     const strip=document.querySelector('#album-home-strip');if(!strip)return;
     try{if(!albumLoaded){albumItems=await albumAll();albumLoaded=true}}catch{return}
     const count=document.querySelector('#album-home-count');
-    if(count&&albumItems.length)count.textContent=albumItems.length+' ảnh kỷ niệm của cả nhà';
+    if(count&&albumItems.length)count.textContent=albumItems.length+' khoảnh khắc Tết của cả nhà';
     if(route!=='home')return;
     albumRevoke();
-    strip.innerHTML=albumItems.slice(0,4).map(p=>`<img src="${albumThumbUrl(p)}" alt="">`).join('');
+    strip.innerHTML=albumItems.filter(p=>p.thumb||p.type!=='video').slice(0,4).map(p=>`<img src="${albumThumbUrl(p)}" alt="">`).join('');
 }
 document.addEventListener('change',e=>{
     if(e.target.id==='album-files'){const f=e.target.files;albumAddFiles(f).finally(()=>{e.target.value=''})}
@@ -199,7 +244,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
     if(!document.querySelector('#dialog')?.open||albumViewIndex<0||!document.querySelector('.album-viewer'))return;
-    if(e.target?.id==='album-caption'){if(e.key==='Enter'){e.preventDefault();albumSaveCaption();e.target.blur()}return}
+    if(e.target?.id==='album-caption')return;
     if(e.key==='ArrowRight')albumStep(1);
     if(e.key==='ArrowLeft')albumStep(-1);
 });

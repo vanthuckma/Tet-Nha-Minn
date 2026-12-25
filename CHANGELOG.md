@@ -1,4 +1,9 @@
 # Nhật ký phiên bản
+## 1.1.0 — 25/12/2026
+- Sổ thơ & lời chúc (mới): cả nhà tự viết thơ, lời chúc, kỷ niệm, ghi chép, mỗi bài tới 6.000 ký tự, giữ nguyên xuống dòng. Tự lưu bản nháp, sửa, xóa, sao chép, chia sẻ, đưa bài vào thiệp. Lưu trên máy, viết được khi offline, có trong bản sao lưu JSON.
+- Lời chúc trên thiệp tăng lên 1.200 ký tự (chữ trên thiệp tự thu nhỏ cho vừa); lời chúc Mừng thọ tăng lên 2.000 ký tự.
+- Album kỷ niệm: thêm được video (MOV, MP4…, tối đa 400 MB mỗi video) bên cạnh ảnh, có ảnh đại diện và thời lượng, xem ngay trong app. Lọc Tất cả / Ảnh / Video, tự chia theo ngày và ghi rõ Mùng 1, Mùng 2… Tết. Ghi chú kỷ niệm dài tới 500 ký tự, nhiều dòng.
+- Nhạc & video xuân: nhạc/video chọn từ máy được chép vào app để nghe hoàn toàn không cần mạng; thư viện tăng lên 200 tệp, 400 MB mỗi tệp. Video của nhà Minn đã “Lưu máy” tự phát từ bản trên máy; thêm nút “Lưu tất cả về máy”.
 ## 1.0.3 — 22/12/2026
 - Nhạc & video xuân: nút “🎧 Chỉ nghe” phát video dưới dạng âm thanh để nghe tiếp khi ẩn app hoặc khóa màn hình, vẫn tự chuyển bài; “🎬 Xem hình” để quay lại xem video đúng chỗ đang nghe. Trên điện thoại, ẩn app khi đang xem video thì app thử tự chuyển sang Chỉ nghe.
 - Điều khiển phát/dừng, bài trước/kế tiếp và tua trên màn hình khóa (Media Session).

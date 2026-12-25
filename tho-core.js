@@ -30,7 +30,7 @@
             age:AGES.includes(raw.age)?raw.age:70,
             date:validDate(raw.date)?raw.date:'',place:text(raw.place,80),
             tasks:Array.isArray(raw.tasks)?raw.tasks.filter(t=>obj(t)&&text(t.text,100)).slice(0,MAX_TASKS).map((t,i)=>({id:uid(t.id,'tt',i),text:text(t.text,100),done:t.done===true})):base.tasks,
-            wishes:Array.isArray(raw.wishes)?raw.wishes.filter(w=>obj(w)&&text(w.text,480)).slice(0,MAX_WISHES).map((w,i)=>({id:uid(w.id,'tw',i),from:text(w.from,40),text:text(w.text,480)})):[],
+            wishes:Array.isArray(raw.wishes)?raw.wishes.filter(w=>obj(w)&&text(w.text,2000)).slice(0,MAX_WISHES).map((w,i)=>({id:uid(w.id,'tw',i),from:text(w.from,40),text:text(w.text,2000)})):[],
             timeline:Array.isArray(raw.timeline)?raw.timeline.filter(t=>obj(t)&&validYear(t.year)&&text(t.text,160)).slice(0,MAX_TIMELINE).map((t,i)=>({id:uid(t.id,'tl',i),year:t.year,text:text(t.text,160)})):[]
         };
         return out;
@@ -49,7 +49,7 @@
         return Math.round((target-today)/86400000);
     }
     function sortedTimeline(list){return [...list].sort((a,b)=>a.year-b.year)}
-    function makeWish(from,msg){const t=text(msg,480);return t?{id:newId('tw'),from:text(from,40),text:t}:null}
+    function makeWish(from,msg){const t=text(msg,2000);return t?{id:newId('tw'),from:text(from,40),text:t}:null}
     function makeEvent(year,msg){const y=Number(year),t=text(msg,160);return validYear(y)&&t?{id:newId('tl'),year:y,text:t}:null}
     function makeTask(msg){const t=text(msg,100);return t?{id:newId('tt'),text:t,done:false}:null}
     function title(tho){return 'Mừng thọ '+(tho.name||'Cha')+' '+tho.age+' tuổi'}
