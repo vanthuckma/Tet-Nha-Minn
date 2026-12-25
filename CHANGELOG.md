@@ -1,4 +1,8 @@
 # Nhật ký phiên bản
+## 1.2.0 — 25/12/2026
+- Album kỷ niệm trình bày ấm áp hơn: ảnh bìa lấy từ ảnh mới nhất, ảnh trong khung kiểu polaroid, tiêu đề nhóm có biểu tượng.
+- Đặt "Khoảnh khắc" (tên nhóm ảnh như Đêm giao thừa, Gói bánh chưng, Đi chùa đầu năm…) khi thêm ảnh/video, đổi được khi xem từng ảnh. Xem album "Theo ngày" hoặc "Theo khoảnh khắc".
+- Nhạc & video xuân: ô "Tìm bài" tìm trong nhạc/video trên máy (gõ không dấu cũng được), nút "▶ YouTube" mở kết quả tìm trên YouTube; lưu link YouTube yêu thích (cần mạng khi mở, có trong bản sao lưu JSON).
 ## 1.1.0 — 25/12/2026
 - Sổ thơ & lời chúc (mới): cả nhà tự viết thơ, lời chúc, kỷ niệm, ghi chép, mỗi bài tới 6.000 ký tự, giữ nguyên xuống dòng. Tự lưu bản nháp, sửa, xóa, sao chép, chia sẻ, đưa bài vào thiệp. Lưu trên máy, viết được khi offline, có trong bản sao lưu JSON.
 - Lời chúc trên thiệp tăng lên 1.200 ký tự (chữ trên thiệp tự thu nhỏ cho vừa); lời chúc Mừng thọ tăng lên 2.000 ký tự.

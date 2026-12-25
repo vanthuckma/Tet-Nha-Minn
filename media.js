@@ -1,7 +1,7 @@
 'use strict';
 /* Local media library. IndexedDB stores media blobs, not LocalStorage. */
 let mediaDB=null, mediaDbPromise=null, mediaList=[], mediaSession=[], mediaLoaded=false,
-    mediaSelected=null, mediaURL=null, mediaFilter='all', mediaBusy=false, mediaToken=0, folderMedia=[], folderLoaded=false;
+    mediaSelected=null, mediaURL=null, mediaFilter='all', mediaQuery='', mediaBusy=false, mediaToken=0, folderMedia=[], folderLoaded=false;
 const mediaDbName='tet-nha-minh-media-'+location.pathname.replace(/index\.html$/,'');
 function openMediaDB(){
     if(mediaDbPromise)return mediaDbPromise;
@@ -30,6 +30,13 @@ async function mediaTransaction(mode,operation){
 function mediaScreen(){
     return head('Nhạc & video xuân','Nghe nhạc, xem video Tết của gia đình. Nhạc và video đã lưu trên máy phát được cả khi không có mạng.')+
     `<section class="panel media-banner"><div><span class="eyebrow">Nghe không cần mạng</span><h2>Xuân rộn ràng</h2><p>Chọn nhạc (MP3, M4A…) hoặc video MP4 có trong máy, kể cả trong ứng dụng Tệp của iPhone. Tệp được chép vào app một lần, sau đó nghe mọi lúc không cần Internet.</p><label class="btn media-file-label" for="media-input">+ Thêm nhạc hoặc video từ máy</label><input class="media-file" id="media-input" type="file" multiple accept="audio/*,video/mp4,video/x-m4v,video/quicktime,video/webm,.mp4,.m4v,.mov,.webm,.mp3,.m4a,.wav,.aac,.ogg,.flac,.opus,.aiff"></div><img src="./assets/card-mai.webp" alt=""></section>
+    <section class="panel media-search-panel"><h2>🔎 Tìm bài</h2>
+    <div class="media-search"><input id="media-search" type="search" value="${esc(mediaQuery)}" placeholder="Tên bài hát, ca sĩ… (ví dụ: Tết bình an)" autocomplete="off" enterkeyhint="search"><a class="btn small" id="yt-search" href="${MediaCore.youtubeSearchUrl(mediaQuery)}" target="_blank" rel="noopener">▶ YouTube</a></div>
+    <p class="muted media-note" id="media-search-hint">Tìm trong nhạc, video đã lưu trên máy và link YouTube đã lưu. Bấm “▶ YouTube” để tìm bài trên YouTube (cần mạng).</p>
+    <details class="yt-box" ${(S.ytLinks||[]).length?'open':''}><summary>❤️ Link YouTube yêu thích <span class="muted" id="yt-count">${(S.ytLinks||[]).length||''}</span></summary>
+    <div class="yt-add"><input id="yt-url" type="url" inputmode="url" placeholder="Dán link YouTube (youtube.com/… hoặc youtu.be/…)" autocomplete="off"><input id="yt-title" maxlength="80" placeholder="Tên bài (không bắt buộc)" autocomplete="off"><button class="btn secondary small" data-action="media-yt-add">+ Lưu link</button></div>
+    <div id="yt-list"></div>
+    <p class="muted media-note">Link chỉ mở được khi có mạng (mở bằng ứng dụng YouTube hoặc Safari). Muốn nghe không cần mạng, hãy dùng tệp nhạc có trong máy.</p></details></section>
     <section class="panel media-player-panel" id="media-player-panel"><h2>Đang phát</h2><div id="media-player"><div class="media-empty-player"><span>♫</span><p>Chọn một bài hát hoặc video ở danh sách bên dưới.</p></div></div></section>
     <section class="panel"><div class="row between"><h2>🎵 Trên máy · nghe offline</h2><span class="muted" id="media-usage">Đang tải…</span></div>
     ${tabs([['all','Tất cả'],['audio','Nhạc'],['video','Video']],mediaFilter,'media-filter')}
@@ -44,14 +51,33 @@ function mediaBytes(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(
 function renderMediaList(){
     const el=document.querySelector('#media-list');if(!el)return;
     const all=mediaList;
-    const filtered=all.filter(m=>mediaFilter==='all'||m.kind===mediaFilter);
+    const filtered=all.filter(m=>(mediaFilter==='all'||m.kind===mediaFilter)&&MediaCore.matches(m.name,mediaQuery));
     document.querySelector('#media-usage').textContent=all.length+' tệp · '+mediaBytes(all.reduce((n,m)=>n+m.size,0));
     el.innerHTML=filtered.length?filtered.map(m=>`<article class="media-row"><button class="media-play" data-action="media-play" data-value="${esc(m.id)}" aria-label="Phát ${esc(m.name)}">${m.kind==='video'?'▶':'♫'}</button><div class="media-row-info"><strong>${esc(m.name)}</strong><small>${m.kind==='video'?'Video':'Nhạc'} · ${mediaBytes(m.size)} · ${m.session?'Chỉ phiên này':'Đã lưu'}</small></div><button class="btn secondary small" data-action="media-play" data-value="${esc(m.id)}">Mở</button><button class="media-remove" data-action="media-delete" data-value="${esc(m.id)}" aria-label="Xóa ${esc(m.name)}">×</button></article>`).join(''):'<p class="empty">Chưa có tệp trong mục này.</p>';
 }
+function renderYtList(){
+    const el=document.querySelector('#yt-list');if(!el)return;
+    const all=S.ytLinks||[],list=all.filter(l=>MediaCore.matches(l.title,mediaQuery));
+    const n=document.querySelector('#yt-count');if(n)n.textContent=all.length||'';
+    el.innerHTML=list.length?list.map(l=>`<article class="media-row yt-row"><a class="media-play yt-play" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="Mở ${esc(l.title)} trên YouTube">▶</a><div class="media-row-info"><b>${esc(l.title)}</b><small>YouTube · cần mạng</small></div><button class="btn outline small" data-action="media-yt-del" data-value="${esc(l.url)}" aria-label="Xóa link ${esc(l.title)}">Xóa</button></article>`).join('')
+        :all.length?'<p class="muted">Không có link nào khớp từ khóa.</p>':'';
+}
+function mediaSearch(q){
+    mediaQuery=q;
+    const a=document.querySelector('#yt-search');if(a)a.href=MediaCore.youtubeSearchUrl(q);
+    renderMediaList();renderFolderList();renderYtList();
+    const hint=document.querySelector('#media-search-hint');
+    if(hint){
+        const n=mediaList.filter(m=>MediaCore.matches(m.name,q)).length+folderMedia.filter(m=>MediaCore.matches(m.name,q)).length+(S.ytLinks||[]).filter(l=>MediaCore.matches(l.title,q)).length;
+        hint.textContent=q.trim()?(n?'Tìm thấy '+n+' bài trong app. ':'Chưa có bài nào trong app khớp “'+q.trim()+'”. ')+'Bấm “▶ YouTube” để tìm trên YouTube.':'Tìm trong nhạc, video đã lưu trên máy và link YouTube đã lưu. Bấm “▶ YouTube” để tìm bài trên YouTube (cần mạng).';
+    }
+}
+document.addEventListener('input',e=>{if(e.target.id==='media-search')mediaSearch(e.target.value)});
+document.addEventListener('keydown',e=>{if(e.target.id==='media-search'&&e.key==='Enter'){e.preventDefault();e.target.blur()}if(e.target.id==='yt-url'&&e.key==='Enter'){e.preventDefault();document.querySelector('[data-action="media-yt-add"]')?.click()}});
 function renderFolderList(){
     const el=document.querySelector('#folder-list');if(!el)return;
     const all=document.querySelector('#folder-save-all-row');if(all)all.hidden=!(folderLoaded===true&&folderMedia.filter(m=>!savedCopy(m)).length>1);
-    const items=folderMedia.filter(m=>mediaFilter==='all'||m.kind===mediaFilter);
+    const items=folderMedia.filter(m=>(mediaFilter==='all'||m.kind===mediaFilter)&&MediaCore.matches(m.name,mediaQuery));
     const usage=document.querySelector('#folder-usage');if(usage)usage.textContent=folderMedia.length?folderMedia.length+' tệp':'';
     if(!folderLoaded){el.innerHTML='<p class="muted">Đang tải danh sách…</p>';return}
     if(folderLoaded==='offline'){el.innerHTML='<p class="empty">Cần kết nối mạng để xem danh sách video của nhà Minn. Video đã “Lưu máy” nằm ở Thư viện của bạn bên dưới.</p>';return}
@@ -72,7 +98,7 @@ function mediaPlayMode(){try{return MediaCore.playMode(localStorage.getItem(PLAY
 const playModeLabel={all:'🔁 Lặp cả danh sách',one:'🔂 Lặp bài này',once:'➡️ Phát hết rồi dừng'};
 function queueItems(source){
     const list=source==='folder'?folderMedia:mediaList;
-    return list.filter(m=>mediaFilter==='all'||m.kind===mediaFilter);
+    return list.filter(m=>(mediaFilter==='all'||m.kind===mediaFilter)&&MediaCore.matches(m.name,mediaQuery));
 }
 const savedCopy=m=>mediaList.find(x=>x.name===m.file&&x.size===m.size)||null;
 function queueItem(i){
@@ -233,6 +259,21 @@ async function clearMedia(){
 async function mediaAction(action,element){
     const id=element.dataset.value;
     switch(action){
+        case 'media-yt-add':{
+            const url=MediaCore.youtubeUrl(document.querySelector('#yt-url')?.value);
+            if(!url)return toast('Link chưa đúng. Hãy dán link YouTube, ví dụ youtu.be/…');
+            const links=S.ytLinks||[];
+            if(links.some(l=>l.url===url))return toast('Link này đã có trong danh sách.');
+            if(links.length>=MediaCore.LINKS_MAX)return toast('Danh sách đã đủ '+MediaCore.LINKS_MAX+' link.');
+            const title=(document.querySelector('#yt-title')?.value||'').trim()||mediaQuery.trim();
+            if(save({...S,ytLinks:MediaCore.normalizeLinks([{title,url},...links])})){document.querySelector('#yt-url').value='';document.querySelector('#yt-title').value='';renderYtList();toast('Đã lưu link YouTube ❤️')}
+            break;
+        }
+        case 'media-yt-del':{
+            if(!confirm('Xóa link này khỏi danh sách yêu thích?'))return;
+            if(save({...S,ytLinks:(S.ytLinks||[]).filter(l=>l.url!==id)}))renderYtList();
+            break;
+        }
         case 'media-filter':
             mediaFilter=['audio','video'].includes(id)?id:'all';
             document.querySelectorAll('[data-action="media-filter"]').forEach(b=>{b.classList.toggle('active',b.dataset.value===mediaFilter);b.setAttribute('aria-pressed',String(b.dataset.value===mediaFilter))});

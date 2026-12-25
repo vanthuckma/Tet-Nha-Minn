@@ -41,6 +41,8 @@
         if(tc)out.tho=tc.normalize(raw.tho,(base.tho&&Array.isArray(base.tho.tasks)?base.tho.tasks:[]).map(t=>t.text));
         const nc=typeof NotesCore!=='undefined'?NotesCore:(typeof require==='function'?require('./notes-core.js'):null);
         out.notes=nc?nc.normalize(raw.notes):[];
+        const mc=typeof MediaCore!=='undefined'?MediaCore:(typeof require==='function'?require('./media-core.js'):null);
+        out.ytLinks=mc?mc.normalizeLinks(raw.ytLinks):[];
         return out;
     }
     function validBackup(raw,L){

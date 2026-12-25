@@ -9,7 +9,10 @@
     const FULL=1600, THUMB=360;
     const MAX_FILE=40*1024*1024;
     const MAX_VIDEO=400*1024*1024;
-    const CAPTION=500;
+    const CAPTION=500, MOMENT=40;
+    // Gợi ý tên khoảnh khắc (người dùng gõ tên khác tùy ý).
+    const MOMENTS=Object.freeze(['Dọn nhà đón Tết','Gói bánh chưng','Tất niên','Đêm giao thừa','Mâm cỗ ngày Tết','Chúc Tết ông bà','Lì xì đầu năm','Đi chùa đầu năm','Du xuân','Về quê','Mừng thọ']);
+    const moment=v=>typeof v==='string'?v.replace(/\s+/g,' ').trim().slice(0,MOMENT):'';
     // Scale (w,h) so the longer side is at most `max`, never upscaling.
     function fit(w,h,max){
         w=Number(w);h=Number(h);
@@ -36,7 +39,7 @@
         const taken=Number(input?.takenAt);
         return {id:'p'+now.toString(36)+Math.random().toString(36).slice(2,7),
             type:input?.type==='video'?'video':'photo',duration:Number(input?.duration)>0?Number(input.duration):0,
-            caption:caption(input?.caption),
+            caption:caption(input?.caption),moment:moment(input?.moment),
             takenAt:Number.isFinite(taken)&&taken>0?taken:now,addedAt:now,
             w:Number(input?.w)||0,h:Number(input?.h)||0};
     }
@@ -76,6 +79,24 @@
         }
         return out;
     }
+    // Nhóm theo tên khoảnh khắc (không phân biệt hoa thường); nhóm có ảnh mới nhất lên trước, mục chưa đặt tên để cuối.
+    function groupByMoment(list){
+        const map=new Map();
+        for(const p of list){
+            const name=moment(p.moment),k=name.toLowerCase();
+            if(!map.has(k))map.set(k,{key:k||'~',label:name||'Khoảnh khắc khác',named:!!name,items:[]});
+            map.get(k).items.push(p);
+        }
+        const latest=g=>Math.max(...g.items.map(p=>Number(p.takenAt)||0));
+        return [...map.values()].sort((a,b)=>(b.named-a.named)||(latest(b)-latest(a)));
+    }
+    // Các tên đã dùng (mới nhất trước) rồi tới gợi ý, không trùng.
+    function momentNames(list){
+        const seen=new Set(),out=[];
+        for(const n of [...list.map(p=>moment(p.moment)),...MOMENTS]){const k=n.toLowerCase();if(n&&!seen.has(k)){seen.add(k);out.push(n)}}
+        return out;
+    }
+    const momentIcon=name=>{const n=String(name||'').toLowerCase();return /giao thừa|pháo/.test(n)?'🎆':/bánh/.test(n)?'🍃':/chùa|lễ/.test(n)?'🛕':/lì xì|li xi/.test(n)?'🧧':/cỗ|ăn|cơm/.test(n)?'🍲':/ông bà|chúc/.test(n)?'💐':/thọ/.test(n)?'🍑':/quê|về/.test(n)?'🏡':/du xuân|chơi|đi/.test(n)?'🌸':/dọn|trang trí/.test(n)?'🏮':/tất niên/.test(n)?'🥂':'📷'};
     function durationLabel(s){s=Math.round(Number(s)||0);if(!s)return '';return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-    return {MAX_PHOTOS,FULL,THUMB,MAX_FILE,MAX_VIDEO,CAPTION,fit,caption,isVideo,accept,room,makeRecord,sort,dateLabel,sizeLabel,tetLabel,groupByDay,durationLabel};
+    return {MAX_PHOTOS,FULL,THUMB,MAX_FILE,MAX_VIDEO,CAPTION,MOMENT,MOMENTS,fit,caption,moment,groupByMoment,momentNames,momentIcon,isVideo,accept,room,makeRecord,sort,dateLabel,sizeLabel,tetLabel,groupByDay,durationLabel};
 });

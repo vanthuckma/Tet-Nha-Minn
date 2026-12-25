@@ -28,3 +28,9 @@ const days=A.groupByDay(A.sort([{takenAt:new Date(2027,1,6,9).getTime(),addedAt:
 assert.deepEqual(days.map(d=>d.label+':'+d.items.length),['Mùng 2 Tết · 07/02/2027:1','Mùng 1 Tết · 06/02/2027:2']);
 assert.equal(A.durationLabel(75),'1:15');
 console.log('Album kỷ niệm: video, long notes, grouped by Tết day PASS');
+assert.equal(A.moment('  Đêm   giao thừa  '),'Đêm giao thừa');
+const mg=A.groupByMoment([{moment:'Đi chùa',takenAt:5},{moment:'',takenAt:9},{moment:'đi chùa',takenAt:7},{moment:'Giao thừa',takenAt:8}]);
+assert.deepEqual(mg.map(g=>g.label+':'+g.items.length),['Giao thừa:1','Đi chùa:2','Khoảnh khắc khác:1']);
+assert.equal(A.momentNames([{moment:'Nhà ngoại'}])[0],'Nhà ngoại');
+assert.equal(A.momentIcon('Đêm giao thừa'),'🎆');
+console.log('Album kỷ niệm: grouped by moment name PASS');

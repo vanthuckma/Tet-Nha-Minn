@@ -45,6 +45,32 @@
         if(auto&&mode==='once')return -1;
         return (j+length)%length;
     }
-    const api={MAX_COUNT,MAX_FILE,MAX_TOTAL,FOLDER_MAX,PLAY_MODES,kind,check,folderEntries,playMode,nextMode,nextIndex};
+    // Tìm bài: không phân biệt hoa thường và dấu tiếng Việt ("tet oi" khớp "Tết Ơi").
+    const fold=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const matches=(text,q)=>{const words=fold(q).split(' ').filter(Boolean);if(!words.length)return true;const t=fold(text);return words.every(w=>t.includes(w))};
+    const youtubeSearchUrl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(String(q||'').trim()||'nhạc Tết');
+    // Nhận link YouTube (watch, youtu.be, shorts, music, playlist); trả về link chuẩn hoặc ''.
+    function youtubeUrl(raw){
+        let u;try{u=new URL(String(raw||'').trim())}catch{return ''}
+        if(u.protocol!=='https:'&&u.protocol!=='http:')return '';
+        const host=u.hostname.replace(/^(www|m|music)\./,'');
+        const id=v=>/^[\w-]{11}$/.test(v||'')?v:'';
+        let vid='';
+        if(host==='youtu.be')vid=id(u.pathname.slice(1).split('/')[0]);
+        else if(host==='youtube.com'){
+            if(u.pathname==='/watch')vid=id(u.searchParams.get('v'));
+            else if(/^\/(shorts|live|embed)\//.test(u.pathname))vid=id(u.pathname.split('/')[2]);
+            else if(u.pathname==='/playlist'&&/^[\w-]{10,64}$/.test(u.searchParams.get('list')||''))return 'https://www.youtube.com/playlist?list='+u.searchParams.get('list');
+        }
+        return vid?'https://www.youtube.com/watch?v='+vid:'';
+    }
+    const LINKS_MAX=100;
+    function normalizeLinks(raw){
+        if(!Array.isArray(raw))return [];
+        const seen=new Set();
+        return raw.map(l=>l&&typeof l==='object'?{title:String(l.title||'').replace(/\s+/g,' ').trim().slice(0,80),url:youtubeUrl(l.url)}:null)
+            .filter(l=>l&&l.url&&!seen.has(l.url)&&seen.add(l.url)).slice(0,LINKS_MAX).map(l=>({title:l.title||'Bài trên YouTube',url:l.url}));
+    }
+    const api={MAX_COUNT,MAX_FILE,MAX_TOTAL,FOLDER_MAX,PLAY_MODES,LINKS_MAX,kind,check,folderEntries,playMode,nextMode,nextIndex,fold,matches,youtubeSearchUrl,youtubeUrl,normalizeLinks};
     if(typeof module==='object'&&module.exports)module.exports=api;else root.MediaCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
