@@ -42,3 +42,36 @@
 }
 .card-jump { display:none!important; }
 @media(max-width:760px){.card-jump{display:inline-flex!important;margin-top:14px;}}
+/* 1.2.5 — bố cục thiệp: mẫu thiệp → xem trước → lời chúc; trên iPhone gọn, dễ bấm */
+.card-studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);grid-template-areas:"tpl prev" "form prev";gap:20px;align-items:start}
+.card-studio>.panel{margin:0}
+.card-tpl{grid-area:tpl}
+.card-tpl h3{margin:0 0 12px}
+.card-tpl-hint{display:none;font-size:12px}
+.card-preview-panel{grid-area:prev}
+.card-editor{grid-area:form}
+.card-editor h3:first-child{margin:0 0 14px}
+.card-form-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}
+.card-form-actions .btn{justify-content:center;text-align:center}
+.card-export-actions{grid-template-columns:1fr 1fr}
+.card-export-actions .btn{white-space:nowrap}
+@media(max-width:760px){
+  .card-studio{grid-template-columns:minmax(0,1fr);grid-template-areas:"tpl" "prev" "form";gap:14px}
+  .card-tpl{padding-bottom:12px}
+  .card-tpl-hint{display:inline}
+  .card-template-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .card-template-grid::-webkit-scrollbar{display:none}
+  .card-template{flex:0 0 112px;scroll-snap-align:start;padding:5px 5px 9px}
+  .card-thumb{aspect-ratio:4/5}
+  .card-thumb span{font-size:11px}
+  .card-template strong{font-size:.74rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-template small{font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-preview-frame{max-width:min(100%,calc(58vh*.8))}
+  .card-jump{width:100%;justify-content:center}
+}
+@media(max-width:370px){.card-form-actions,.card-export-actions{grid-template-columns:1fr}}
+@media(max-width:760px){.card-template strong{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:2.6em;line-height:1.3}.card-template small{display:none}}
+.card-export-actions .btn{white-space:normal}
+@media(max-width:760px){.card-export-actions .btn{white-space:nowrap}}
+@media(min-width:761px) and (max-width:980px){.card-studio{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}}
+.card-preview-panel{scroll-margin-top:80px}

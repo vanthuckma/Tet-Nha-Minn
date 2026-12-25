@@ -18,11 +18,20 @@ let preparedCard = null;
 function cardScreen() {
     return head('Thiệp & lời chúc', 'Gửi một chút yêu thương đến những người thân yêu.') +
         `<div class="split card-studio">
-        <section class="panel card-editor">
-            <h3>Chọn mẫu thiệp</h3>
+        <section class="panel card-tpl">
+            <div class="row between"><h3>Chọn mẫu thiệp</h3><span class="muted card-tpl-hint">Vuốt ngang xem ${Object.keys(cardThemes).length} mẫu →</span></div>
             <div class="card-template-grid" aria-label="Mẫu thiệp xuân">${Object.entries(cardThemes).map(([id,t])=>`<button type="button" class="card-template ${wish.theme===id?'selected':''}" data-action="theme" data-value="${id}" aria-pressed="${wish.theme===id}">
                 <div class="card-thumb"><img src="${t.src}" alt="" loading="eager"><span style="color:${t.ink}">Xuân 2027<br><b>Tết an vui</b></span>${wish.theme===id?'<i aria-hidden="true">✓</i>':''}</div>
                 <strong>${t.name}</strong><small>${t.note}</small></button>`).join('')}</div>
+        </section>
+        <section class="panel card-preview-panel">
+            <div class="row between"><h3>Thiệp của bạn</h3><span class="muted card-image-size">1080 × 1350</span></div>
+            <div class="card-preview-frame"><canvas id="card-canvas" width="1080" height="1350" role="img" aria-label="Ảnh xem trước thiệp Tết"></canvas></div>
+            <p class="card-ready-status" id="card-ready" role="status" aria-live="polite">Đang tạo ảnh thiệp…</p>
+            <div class="card-export-actions">${btn('share-card','Chia sẻ thiệp','', 'disabled data-card-export')}${btn('download-card','↓ Tải ảnh PNG','secondary', 'disabled data-card-export')}</div>
+            <p class="muted card-share-tip">Gửi qua Messenger, Zalo, LINE… hoặc lưu vào Ảnh từ menu chia sẻ. Không thấy menu thì bấm “Tải ảnh PNG”.</p>
+        </section>
+        <section class="panel card-editor">
             <h3>Lời chúc của bạn</h3>
             <div class="field"><label for="wish-cat">Gửi tới</label><select id="wish-cat">${cats.map(c=>`<option ${c===wish.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
             <div class="field"><label for="wish-template">Chọn mẫu lời chúc</label><select id="wish-template">${D.wishes[wish.cat].map((m,i)=>`<option value="${i}" ${i===wish.index?"selected":""}>${i+1}. ${esc(m.split("\n")[0].slice(0,82))}${m.length>82?"…":""}</option>`).join("")}</select></div><div class="row between"><span class="muted">Mẫu lời chúc ${wish.index+1}/${D.wishes[wish.cat].length}</span>${btn('next-wish','↻ Lời chúc khác','secondary small')}</div>
@@ -30,16 +39,10 @@ function cardScreen() {
             <div class="field"><label for="recipient">Tên người nhận</label><input id="recipient" maxlength="60" value="${esc(wish.recipient)}" placeholder="Ví dụ: Ông bà"></div>
             <div class="field"><label for="message">Lời chúc</label><textarea id="message" rows="7" maxlength="1200" aria-describedby="message-count">${esc(wish.message)}</textarea></div>
             <div class="field"><label for="sender">Người gửi</label><input id="sender" maxlength="60" value="${esc(wish.sender)}" placeholder="Ví dụ: Gia đình con"></div>
-            <div class="row">${btn('copy-wish','Sao chép lời chúc','secondary')}${btn('save-wish','♡ Lưu lời chúc','outline')}</div>
-            ${btn('view-card','Xem thiệp & gửi ↓','card-jump')}
+            <div class="card-form-actions">${btn('copy-wish','⧉ Sao chép','secondary')}${btn('save-wish','♡ Lưu lời chúc','outline')}</div>
+            ${btn('view-card','↑ Xem thiệp & chia sẻ','card-jump')}
         </section>
-        <section class="panel card-preview-panel">
-            <div class="row between"><h3>Thiệp của bạn</h3><span class="muted card-image-size">1080 × 1350</span></div>
-            <div class="card-preview-frame"><canvas id="card-canvas" width="1080" height="1350" role="img" aria-label="Ảnh xem trước thiệp Tết"></canvas></div>
-            <p class="card-ready-status" id="card-ready" role="status" aria-live="polite">Đang tạo ảnh thiệp…</p>
-            <div class="card-export-actions">${btn('share-card','Gửi qua Messenger','', 'disabled data-card-export')}${btn('download-card','↓ Tải ảnh PNG','secondary', 'disabled data-card-export')}</div>
-            <p class="muted card-share-tip">Chọn Messenger trong menu chia sẻ của điện thoại. Nếu không có, tải ảnh rồi gửi trong cuộc trò chuyện.</p>
-        </section>
+
         </div>`+
         (S.favorites.length?`<section class="panel"><h2>Lời chúc yêu thích</h2>${S.favorites.map((x,i)=>`<div class="history-item"><span>${esc(x)}</span><div class="row">${btn('use-favorite','Dùng','secondary small',`data-id="${i}"`)}${btn('delete-favorite','×','outline small',`data-id="${i}"`)}</div></div>`).join('')}</section>`:'');
 }

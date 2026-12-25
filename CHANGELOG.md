@@ -1,4 +1,7 @@
 # Nhật ký phiên bản
+## 1.2.5 — 25/12/2026
+- Thiệp & lời chúc chỉnh lại cho iPhone: thứ tự Chọn mẫu thiệp → Thiệp của bạn (xem trước) → Lời chúc; 8 mẫu thiệp xếp một hàng vuốt ngang, tên mẫu không bị cắt.
+- Nút “Chia sẻ thiệp” mở menu chia sẻ của iPhone (Messenger, Zalo, LINE, lưu vào Ảnh); nút Sao chép / Lưu lời chúc xếp đều hai cột; nút “↑ Xem thiệp & chia sẻ” cuộn tới thiệp, không bị thanh tiêu đề che.
 ## 1.2.4 — 25/12/2026
 - Review toàn bộ 17 trang ở 4 khổ màn hình (360, 390, 768, 1280 px): không tràn ngang, không ảnh hỏng, không lỗi JS.
 - Trang chủ: tiêu đề hai thẻ “Hái lộc, mở lì xì” / “Gửi lời yêu thương” không còn ngắt chữ lẻ trên điện thoại.
